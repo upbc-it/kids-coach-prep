@@ -99,6 +99,8 @@
       mentorName: "r58065c29ddff48e092e61bc89d37b520",
       participantInitials: "r33c33df6e5b4466ba7b3a363f147f78b",
       teacherName: "rbf43c93030e3448bb8c9a749dec779e1",
+      teacherEmail: "r64115732e9aa47599f3289543a145f7f",
+      chaplainEmail: "rea5dc251c09f4e2998590ba617b52fd9",
       school: "r1ef84784ef4642b4811f7b8c830b8475",
       meetingDate: "rf58bbace3c9f494e8f631b1f5aed5407",
       SessionRating: "rb67034c90bda493a9edbeac5273f7555",
@@ -2672,9 +2674,11 @@ function syncProfileToCheckInInputs() {
 function buildPreFilledMsFormUrl() {
       const params = new URLSearchParams();
 
-      const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
+const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
       const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '');
       const teacher = (document.getElementById('ci-teacher')?.value || '').trim();
+      const teacherEmail = (mentorProfile.teacherEmail || '').trim();
+      const chaplainEmail = (mentorProfile.chaplainEmail || '').trim();
       const school = (document.getElementById('ci-school')?.value || '').trim() || '';
       const meetingDate = document.getElementById('ci-date')?.value || '';
       const rawActivities = (document.getElementById('ci-activities')?.value || '').trim();
@@ -2687,6 +2691,8 @@ function buildPreFilledMsFormUrl() {
       if (mentorName) params.set(MS_FORM_FIELDS.mentorName, mentorName);
       if (initials) params.set(MS_FORM_FIELDS.participantInitials, initials);
       if (teacher) params.set(MS_FORM_FIELDS.teacherName, teacher);
+      if (teacherEmail) params.set(MS_FORM_FIELDS.teacherEmail, teacherEmail);
+      if (chaplainEmail) params.set(MS_FORM_FIELDS.chaplainEmail, chaplainEmail);  
 
       // School & Date require JSON quote-wrapped strings in Microsoft Forms pre-fill URLs
       if (school) params.set(MS_FORM_FIELDS.school, JSON.stringify(school));
