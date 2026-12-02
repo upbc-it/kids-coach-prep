@@ -94,7 +94,7 @@
        ========================================== -->
   <script>
     // Official Kids COACH Microsoft Forms Endpoint & Parameter IDs
-    const MS_FORM_BASE_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=mRpLx0CJc0CcZ7eXRzNXO01BcBJz4IRCoQPzp30sHEhUQzdLQ0tFUVlVQjFVSVJVWUJTMzQwNzdRMi4u";
+    const MS_FORM_BASE_URL = "";
     const MS_FORM_FIELDS = {
       mentorName: "r58065c29ddff48e092e61bc89d37b520",
       participantInitials: "r33c33df6e5b4466ba7b3a363f147f78b",
@@ -1294,15 +1294,22 @@
           </div>
         </div>
 
-        <!-- Primary Native Mobile Link -->
+        <!-- Primary Native Mobile Link & Backup Actions -->
         <div class="pt-3 border-t border-slate-100 space-y-3">
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <button type="button" onclick="copyCheckInBackup()" class="touch-target w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
-              <i class="fa-regular fa-copy"></i> Copy Text Summary
-            </button>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-start justify-between gap-3">
+            <!-- Left Column: Copy Summary & Email Summary Stacked -->
+            <div class="flex flex-col gap-2 w-full sm:w-auto">
+              <button type="button" onclick="copyCheckInBackup()" class="touch-target w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-regular fa-copy"></i> Copy Text Summary
+              </button>
 
-            <!-- Native Anchor Link with dynamically updated href for reliable mobile tapping once deployed -->
-            <a id="openFormLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleMsFormLinkTap()" class="native-cta-link touch-target w-full sm:w-auto px-6 py-3.5 rounded-xl bg-coach-teal hover:bg-[#2E86CC] active:bg-teal-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all no-underline">
+              <a id="emailSummaryLink" href="#" onclick="handleEmailSummaryTap(event)" class="native-cta-link touch-target w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-coach-navy border border-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors no-underline">
+                <i class="fa-solid fa-envelope text-coach-teal"></i> Email Check-In Summary
+              </a>
+            </div>
+
+            <!-- Right: Native Anchor Link for Pre-Filled MS Form -->
+            <a id="openFormLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleMsFormLinkTap(event)" class="native-cta-link touch-target w-full sm:w-auto px-6 py-3.5 rounded-xl bg-coach-teal hover:bg-[#2E86CC] active:bg-teal-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all no-underline">
               <i class="fa-solid fa-up-right-from-square"></i>
               <span>Open Pre-Filled Kids COACH Check-In Form</span>
             </a>
@@ -2129,13 +2136,35 @@ function resetDefaultSheetUrl() {
 
         saveProfileToStorage();
 
-// Update & sync the school's Google Sheet CSV URL if included
-        if (parsed.sheetCsvUrl) {
-          document.getElementById('sheet-csv-url-input').value = parsed.sheetCsvUrl;
-          localStorage.setItem('kc_sheet_csv_url', parsed.sheetCsvUrl);
-          localStorage.setItem('kc_pack_default_sheet_url', parsed.sheetCsvUrl);
-          fetchGoogleSheetActivities(parsed.sheetCsvUrl);
+// Update & sync the school's Google Sheet CSV URL (or clear if blank in new pack)
+        const newSheetUrl = (parsed.sheetCsvUrl || '').trim();
+        document.getElementById('sheet-csv-url-input').value = newSheetUrl;
+
+        if (newSheetUrl) {
+          localStorage.setItem('kc_sheet_csv_url', newSheetUrl);
+          localStorage.setItem('kc_pack_default_sheet_url', newSheetUrl);
+          fetchGoogleSheetActivities(newSheetUrl);
+        } else {
+          localStorage.removeItem('kc_sheet_csv_url');
+          localStorage.removeItem('kc_pack_default_sheet_url');
+          sheetActivities = [];
+          updatePoolStatusUI('offline');
+          generateFullSessionPlan();
+          renderLibrary();
         }
+
+        // Extract clean MS Form base URL (keeps ?id=... while stripping any accidental pre-fill parameters)
+        let newFormUrl = (parsed.msFormBaseUrl || '').trim();
+        if (newFormUrl.includes('&')) {
+          newFormUrl = newFormUrl.split('&')[0];
+        }
+
+        if (newFormUrl) {
+          localStorage.setItem('kc_ms_form_url', newFormUrl);
+        } else {
+          localStorage.removeItem('kc_ms_form_url');
+        }
+        updateMsFormHref();
 
         // Reset file input so the same file can be re-imported if needed
         event.target.value = '';
@@ -2146,19 +2175,22 @@ function resetDefaultSheetUrl() {
       reader.readAsText(file);
     }
 
-    function exportSchoolPackTxt() {
-      const sheetUrl = (document.getElementById('sheet-csv-url-input')?.value || localStorage.getItem('kc_sheet_csv_url') || '').trim();      const schoolName = (mentorProfile.school || 'School').trim();
+function exportSchoolPackTxt() {
+   const sheetUrl = (document.getElementById('sheet-csv-url-input')?.value || localStorage.getItem('kc_sheet_csv_url') || '').trim();
+   const formUrl = (localStorage.getItem('kc_ms_form_url') || MS_FORM_BASE_URL || '').trim();
+  const schoolName = (mentorProfile.school || 'School').trim();
 
-      const lines = [
-        '# Kids COACH School Setup Pack',
-        `school: ${schoolName}`,
-        `chaplainName: ${(mentorProfile.chaplainName || '').trim()}`,
-        `chaplainEmail: ${(mentorProfile.chaplainEmail || '').trim()}`,
-        `coordinatorName: ${(mentorProfile.coordinatorName || '').trim()}`,
-        `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
-        `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
-        `sheetCsvUrl: ${sheetUrl}`
-      ].join('\n');
+   const lines = [
+     '# Kids COACH School Setup Pack',
+     `school: ${schoolName}`,
+     `chaplainName: ${(mentorProfile.chaplainName || '').trim()}`,
+     `chaplainEmail: ${(mentorProfile.chaplainEmail || '').trim()}`,
+     `coordinatorName: ${(mentorProfile.coordinatorName || '').trim()}`,
+     `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
+     `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
+     `sheetCsvUrl: ${sheetUrl}`,
+     `msFormBaseUrl: ${formUrl}`
+   ].join('\n');
 
       const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -2793,14 +2825,21 @@ function syncProfileToCheckInInputs() {
     }
 
 function buildPreFilledMsFormUrl() {
-      const params = new URLSearchParams();
+      let storedBase = (localStorage.getItem('kc_ms_form_url') || MS_FORM_BASE_URL || '').trim();
+      if (!storedBase) return '#';
+      if (storedBase.includes('&')) storedBase = storedBase.split('&')[0];
 
-const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
+      // Safely join parameters whether the pasted URL already has a '?' or not
+      const separator = storedBase.includes('?') ? '&' : '?';
+      const params = new URLSearchParams();
+      // ... rest of your existing parameter-building lines ...
+
+      const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
       const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '');
       const teacher = (document.getElementById('ci-teacher')?.value || '').trim();
       const teacherEmail = (mentorProfile.teacherEmail || '').trim();
       const chaplainEmail = (mentorProfile.chaplainEmail || '').trim();
-      const school = (document.getElementById('ci-school')?.value || '').trim() || '';
+      const school = (document.getElementById('ci-school')?.value || '').trim();
       const meetingDate = document.getElementById('ci-date')?.value || '';
       const rawActivities = (document.getElementById('ci-activities')?.value || '').trim();
       const rawUpdates = (document.getElementById('ci-updates')?.value || '').trim();
@@ -2813,7 +2852,7 @@ const mentorName = (document.getElementById('checkinMentorName')?.value || '').t
       if (initials) params.set(MS_FORM_FIELDS.participantInitials, initials);
       if (teacher) params.set(MS_FORM_FIELDS.teacherName, teacher);
       if (teacherEmail) params.set(MS_FORM_FIELDS.teacherEmail, teacherEmail);
-      if (chaplainEmail) params.set(MS_FORM_FIELDS.chaplainEmail, chaplainEmail);  
+      if (chaplainEmail) params.set(MS_FORM_FIELDS.chaplainEmail, chaplainEmail);
 
       // School & Date require JSON quote-wrapped strings in Microsoft Forms pre-fill URLs
       if (school) params.set(MS_FORM_FIELDS.school, JSON.stringify(school));
@@ -2824,7 +2863,6 @@ const mentorName = (document.getElementById('checkinMentorName')?.value || '').t
       if (updatesCombined) params.set(MS_FORM_FIELDS.updates, updatesCombined);
       if (risks) params.set(MS_FORM_FIELDS.risks, risks);
 
-      // Multi-select emotional check-in formatted as double-encoded JSON array string
       if (checkInState.emotionalFlags.length > 0) {
         params.set(MS_FORM_FIELDS.emotionalCheckIn, JSON.stringify(JSON.stringify(checkInState.emotionalFlags)));
       }
@@ -2833,19 +2871,118 @@ const mentorName = (document.getElementById('checkinMentorName')?.value || '').t
       params.set(MS_FORM_FIELDS.equippedRating, String(checkInState.equippedRating));
       if (anythingElse) params.set(MS_FORM_FIELDS.anythingElse, anythingElse);
 
-      // Encode spaces cleanly as %20 for Microsoft Forms compatibility
       const queryString = params.toString().replace(/\+/g, '%20');
-      return `${MS_FORM_BASE_URL}&${queryString}`;
+      return `${storedBase}${separator}${queryString}`;
     }
 
-    function updateMsFormHref() {
+function updateMsFormHref() {
       const fullUrl = buildPreFilledMsFormUrl();
       const linkEl = document.getElementById('openFormLink');
       if (linkEl) {
         linkEl.href = fullUrl;
       }
+      updateEmailSummaryHref();
     }
 
+function buildCheckInMailtoHref() {
+      const recipients = [
+        mentorProfile.teacherEmail,
+        mentorProfile.chaplainEmail,
+        mentorProfile.coordinatorEmail
+      ]
+        .map(e => (e || '').trim())
+        .filter(e => e && e.includes('@'));
+
+      // Deduplicate emails in case two roles share an address
+      const uniqueRecipients = [...new Set(recipients)];
+
+      const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim() || 'Mentor';
+      const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '') || 'N/A';
+      const staff = (document.getElementById('ci-teacher')?.value || '').trim();
+      const school = (document.getElementById('ci-school')?.value || '').trim();
+      const rawDate = document.getElementById('ci-date')?.value || '';
+      const formattedDate = rawDate
+        ? new Date(rawDate + 'T00:00:00').toLocaleDateString('en-AU', { day: '2-digit', month: 'short', year: 'numeric' })
+        : '';
+
+      const activities = (document.getElementById('ci-activities')?.value || '').trim();
+      const updates = (document.getElementById('ci-updates')?.value || '').trim();
+      const risks = (document.getElementById('ci-risks')?.value || '').trim();
+      const anythingElse = (document.getElementById('ci-anything-else')?.value || '').trim();
+      const challenges = checkInState.emotionalFlags.length > 0
+        ? checkInState.emotionalFlags.join('; ')
+        : 'None noted';
+
+      // Trigger 'Urgent: ' prefix if any rating < 3, risks has text, or any Mentor Check-In box is checked
+      const hasLowRating = [
+        checkInState.SessionRating,
+        checkInState.supportRating,
+        checkInState.equippedRating
+      ].some(r => Number(r) < 3);
+      const hasRisks = risks.length > 0;
+      const hasMentorCheckInFlags = checkInState.emotionalFlags.length > 0;
+
+      const urgentPrefix = (hasLowRating || hasRisks || hasMentorCheckInFlags) ? 'Urgent: ' : '';
+      const subject = `${urgentPrefix}[${checkInState.triageAlert}] Kids COACH Check-In: ${school || 'Session'} (${initials}) - ${formattedDate || rawDate}`;
+
+      const bodyLines = [
+        'Hi Team,',
+        '',
+        'Here is the Kids COACH Weekly Check-In summary:',
+        '',
+        `School: ${school || 'N/A'}`,
+        `Teacher / Chaplain / Wellbeing: ${staff || 'N/A'}`,
+        `Participant Initials: ${initials}`,
+        `Date Met: ${formattedDate || rawDate || 'N/A'}`,
+        `Triage Status: ${checkInState.triageAlert}`,
+        '',
+        `Today's Session Rating: ${checkInState.SessionRating}/5`,
+        `Support Received: ${checkInState.supportRating}/5`,
+        `Preparedness: ${checkInState.equippedRating}/5`,
+        '',
+        'Activities Used:',
+        activities || 'N/A',
+        '',
+        'Session Updates & Highlights:',
+        updates || 'N/A',
+        '',
+        'Risks, Challenges or Follow-Up Needed:',
+        risks || 'None noted',
+        '',
+        `Mentor Check-In Flags: ${challenges}`,
+        ...(anythingElse ? ['', 'Anything Else:', anythingElse] : []),
+        '',
+        'Kind regards,',
+        mentorName
+      ];
+
+      // Use %0D%0A (CRLF) so iOS Mail, Android Gmail, and Outlook render line breaks reliably
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(bodyLines.join('\r\n'));
+
+      return `mailto:${uniqueRecipients.join(',')}?subject=${encodedSubject}&body=${encodedBody}`;
+    }
+
+    function updateEmailSummaryHref() {
+      const emailLink = document.getElementById('emailSummaryLink');
+      if (emailLink) {
+        emailLink.href = buildCheckInMailtoHref();
+      }
+    }
+
+    function handleEmailSummaryTap(event) {
+      updateEmailSummaryHref();
+      const hasAnyRecipient = [
+        mentorProfile.teacherEmail,
+        mentorProfile.chaplainEmail,
+        mentorProfile.coordinatorEmail
+      ].some(e => (e || '').trim().includes('@'));
+
+      if (!hasAnyRecipient) {
+        showToast("Opening email draft — add Teacher/Chaplain/Coordinator emails in Profile to auto-address.");
+      }
+    }
+    
 function buildPlainTextSummary() {
       const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim() || 'Mentor';
       const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '') || 'N/A';
@@ -2883,9 +3020,15 @@ function buildPlainTextSummary() {
       showToast("Zero-PII session summary copied to clipboard!");
     }
 
-    function handleMsFormLinkTap() {
+    function handleMsFormLinkTap(event) {
       updateMsFormHref();
       copyTextToClipboard(buildPlainTextSummary());
+
+      const linkEl = document.getElementById('openFormLink');
+      if (!linkEl || linkEl.getAttribute('href') === '#') {
+        if (event) event.preventDefault();
+        showToast("Please import your School Setup Pack (.txt) in Profile first — summary copied!");
+      }
     }
 
     // --- SAFEGUARDING MODAL ---
