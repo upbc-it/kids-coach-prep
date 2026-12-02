@@ -175,8 +175,7 @@
       "Frustration or anger about your participant",
       "Intimidation, threats or physical assault by your participant",
       "Strong anxiety about your participant",
-      "Uncertainty about boundaries or next steps",
-      "Encouraged / positive momentum"
+      "Uncertainty about boundaries or next steps"
     ];
 
     // Coordinator Triage Alerts
@@ -2913,7 +2912,7 @@ function buildCheckInMailtoHref() {
         ? checkInState.emotionalFlags.join('; ')
         : 'None noted';
 
-      // Trigger 'Urgent: ' prefix if any rating < 3, risks has text, or any Mentor Check-In box is checked
+      // Trigger 'Attention: ' prefix if any rating < 3, risks has text, or any Mentor Check-In box is checked
       const hasLowRating = [
         checkInState.SessionRating,
         checkInState.supportRating,
@@ -2922,7 +2921,7 @@ function buildCheckInMailtoHref() {
       const hasRisks = risks.length > 0;
       const hasMentorCheckInFlags = checkInState.emotionalFlags.length > 0;
 
-      const urgentPrefix = (hasLowRating || hasRisks || hasMentorCheckInFlags) ? 'Urgent: ' : '';
+      const urgentPrefix = (hasLowRating || hasRisks || hasMentorCheckInFlags) ? 'Attention: ' : '';
       const subject = `${urgentPrefix}[${checkInState.triageAlert}] Kids COACH Check-In: ${school || 'Session'} (${initials}) - ${formattedDate || rawDate}`;
 
       const bodyLines = [
