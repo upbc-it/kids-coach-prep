@@ -854,6 +854,23 @@
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Partner School</label>
               <input type="text" id="prof-school" oninput="saveProfileFromInputs()" placeholder="e.g. Primary School" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
             </div>
+            <!-- School Setup Pack Import / Export -->
+        <div class="border-t border-slate-200 pt-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block font-bold text-slate-700">School Setup Pack (.txt)</label>
+            <span class="text-[10px] text-slate-400 font-semibold">Auto-fills School, Chaplain, Coordinator & Sheet</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Hidden file input triggered by button -->
+            <input type="file" id="school-pack-file-input" accept=".txt,text/plain" onchange="handleSchoolPackUpload(event)" class="hidden">
+            <button type="button" onclick="document.getElementById('school-pack-file-input').click()" class="px-3.5 py-2 rounded-xl bg-coach-navy hover:bg-coach-navyLight text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-file-import"></i> Import School Pack (.txt)
+            </button>
+            <button type="button" onclick="exportSchoolPackTxt()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-file-export"></i> Export School Pack (.txt)
+            </button>
+          </div>
+        </div>
           </div>
 
           <!-- Row 2: Key Contacts (Saved Locally with Clickable Email & Phone Actions) -->
