@@ -1421,7 +1421,7 @@
       mentorName: '',
       initials: '',
       teacherName: '',
-      school: 'Goodwood Primary',
+      school: '',
       strengths: [],
       customHobby: '',
       menteeInterests: []
@@ -1571,7 +1571,7 @@ function loadProfileFromStorage() {
       document.getElementById('profileMentorName').value = mentorProfile.mentorName || '';
       document.getElementById('prof-initials').value = mentorProfile.initials || '';
       document.getElementById('prof-teacher').value = mentorProfile.teacherName || '';
-      document.getElementById('prof-school').value = mentorProfile.school || 'Goodwood Primary';
+      document.getElementById('prof-school').value = mentorProfile.school || '';
       document.getElementById('prof-custom-hobby').value = mentorProfile.customHobby || '';
       updateProfileSummaryHeader();
     }
@@ -1638,7 +1638,7 @@ function looksLikeFullName(rawInput) {
       mentorProfile.mentorName = document.getElementById('profileMentorName').value;
       mentorProfile.initials = document.getElementById('prof-initials').value.toUpperCase();
       mentorProfile.teacherName = document.getElementById('prof-teacher').value;
-      mentorProfile.school = document.getElementById('prof-school').value || 'Goodwood Primary';
+      mentorProfile.school = document.getElementById('prof-school').value || '';
       mentorProfile.customHobby = document.getElementById('prof-custom-hobby').value;
       saveProfileToStorage();
     }
@@ -2422,7 +2422,7 @@ function renderLibraryThemes() {
       document.getElementById('checkinMentorName').value = mentorProfile.mentorName || '';
       document.getElementById('ci-initials').value = mentorProfile.initials || '';
       document.getElementById('ci-teacher').value = mentorProfile.teacherName || '';
-      document.getElementById('ci-school').value = mentorProfile.school || 'Goodwood Primary';
+      document.getElementById('ci-school').value = mentorProfile.school || '';
     }
 
     function handleCheckInFieldChange(syncToProfile) {
@@ -2430,7 +2430,7 @@ function renderLibraryThemes() {
         mentorProfile.mentorName = document.getElementById('checkinMentorName').value;
         mentorProfile.initials = document.getElementById('ci-initials').value.toUpperCase();
         mentorProfile.teacherName = document.getElementById('ci-teacher').value;
-        mentorProfile.school = document.getElementById('ci-school').value || 'Goodwood Primary';
+        mentorProfile.school = document.getElementById('ci-school').value || '';
 
         document.getElementById('profileMentorName').value = mentorProfile.mentorName;
         document.getElementById('prof-initials').value = mentorProfile.initials;
@@ -2532,7 +2532,7 @@ function buildPreFilledMsFormUrl() {
       const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
       const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '');
       const teacher = (document.getElementById('ci-teacher')?.value || '').trim();
-      const school = (document.getElementById('ci-school')?.value || '').trim() || 'Goodwood Primary';
+      const school = (document.getElementById('ci-school')?.value || '').trim() || '';
       const meetingDate = document.getElementById('ci-date')?.value || '';
       const rawActivities = (document.getElementById('ci-activities')?.value || '').trim();
       const rawUpdates = (document.getElementById('ci-updates')?.value || '').trim();
@@ -2579,7 +2579,7 @@ function buildPreFilledMsFormUrl() {
 function buildPlainTextSummary() {
       const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim() || 'Mentor';
       const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '') || 'N/A';
-      const school = (document.getElementById('ci-school')?.value || '').trim() || 'Goodwood Primary';
+      const school = (document.getElementById('ci-school')?.value || '').trim() || '';
       const date = document.getElementById('ci-date')?.value || '';
       const activities = (document.getElementById('ci-activities')?.value || '').trim();
       const updates = (document.getElementById('ci-updates')?.value || '').trim();
