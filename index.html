@@ -837,8 +837,9 @@ const MS_FORM_FIELDS = {
 
         <div id="profile-accordion-body" class="p-4 border-t border-slate-100 space-y-4 hidden">
           <!-- Basic Session Context (Saved for Weekly Check-In Form) -->
-<!-- Row 1: Core Session Context -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          
+    <!-- Row 1: Core Session Context -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Mentor's Name</label>
               <input type="text" id="profileMentorName" oninput="saveProfileFromInputs()" placeholder="e.g. First LastName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
@@ -850,6 +851,15 @@ const MS_FORM_FIELDS = {
             <div class="sm:col-span-2">
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Partner School</label>
               <input type="text" id="prof-school" oninput="saveProfileFromInputs()" placeholder="e.g. Primary School" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-bold text-slate-600">School Phone</label>
+                <a id="link-school-phone" href="#" class="hidden text-[10px] font-bold text-emerald-700 hover:underline items-center gap-1">
+                  <i class="fa-solid fa-phone"></i> Call
+                </a>
+              </div>
+              <input type="tel" id="prof-school-phone" oninput="saveProfileFromInputs()" placeholder="e.g. (08) 8271 2280" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
             </div>
           </div>
 
@@ -1519,22 +1529,25 @@ const MS_FORM_FIELDS = {
     let currentDiscoverCategory = 'All';
 
     // Persistent Mentor & Mentee Profile
-    let mentorProfile = {
-      mentorName: '',
-      initials: '',
-      teacherName: '',
-      teacherEmail: '',
-      chaplainName: '',
-      chaplainEmail: '',
-      coordinatorName: '',
-      coordinatorEmail: '',
-      coordinatorPhone: '',
-      school: '',
-      strengths: [],
-      customHobby: '',
-      menteeInterests: []
-    };
 
+    let mentorProfile = {
+   mentorName: '',
+   initials: '',
+   teacherName: '',
+   teacherEmail: '',
+   chaplainName: '',
+   chaplainEmail: '',
+   coordinatorName: '',
+   coordinatorEmail: '',
+   coordinatorPhone: '',
+   school: '',
+   schoolPhone: '',
+   strengths: [],
+   customHobby: '',
+   menteeInterests: []
+ };
+
+    
     // Check-In Form State
     let checkInState = {
       triageAlert: 'Routine Check-In',
@@ -1567,6 +1580,8 @@ const MS_FORM_FIELDS = {
       updateMsFormHref();
 
 document.getElementById('ms-form-url-input').value = (localStorage.getItem('kc_ms_form_url') || '').trim();
+document.getElementById('prof-school').value = mentorProfile.school || '';
+document.getElementById('prof-school-phone').value = mentorProfile.schoolPhone || '';
       
 // Sync Live Google Sheet CSV only if configured via School Setup Pack or Sync modal
 const savedUrl = (localStorage.getItem('kc_sheet_csv_url') || '').trim();
@@ -1782,44 +1797,50 @@ function saveProfileFromInputs() {
       mentorProfile.coordinatorPhone = document.getElementById('prof-coord-phone').value.trim();
 
       mentorProfile.customHobby = document.getElementById('prof-custom-hobby').value;
+  mentorProfile.school = document.getElementById('prof-school').value;
+mentorProfile.schoolPhone = document.getElementById('prof-school-phone').value.trim();
       saveProfileToStorage();
     }
 
-    function updateContactActionLinks() {
-      const bindEmailLink = (linkId, emailVal) => {
-        const el = document.getElementById(linkId);
-        if (!el) return;
-        const clean = (emailVal || '').trim();
-        if (clean && clean.includes('@')) {
-          el.href = `mailto:${encodeURIComponent(clean)}`;
-          el.classList.remove('hidden');
-          el.classList.add('inline-flex');
-        } else {
-          el.href = '#';
-          el.classList.add('hidden');
-          el.classList.remove('inline-flex');
-        }
-      };
+function updateContactActionLinks() {
+   const bindEmailLink = (linkId, emailVal) => {
+     const el = document.getElementById(linkId);
+     if (!el) return;
+     const clean = (emailVal || '').trim();
+     if (clean && clean.includes('@')) {
+       el.href = `mailto:${encodeURIComponent(clean)}`;
+       el.classList.remove('hidden');
+       el.classList.add('inline-flex');
+     } else {
+       el.href = '#';
+       el.classList.add('hidden');
+       el.classList.remove('inline-flex');
+     }
+   };
 
-      bindEmailLink('link-teacher-email', mentorProfile.teacherEmail);
-      bindEmailLink('link-chaplain-email', mentorProfile.chaplainEmail);
-      bindEmailLink('link-coord-email', mentorProfile.coordinatorEmail);
+   const bindPhoneLink = (linkId, phoneVal) => {
+     const el = document.getElementById(linkId);
+     if (!el) return;
+     const dialable = (phoneVal || '').replace(/[^\d+]/g, '');
+     if (dialable.length >= 6) {
+       el.href = `tel:${dialable}`;
+       el.classList.remove('hidden');
+       el.classList.add('inline-flex');
+     } else {
+       el.href = '#';
+       el.classList.add('hidden');
+       el.classList.remove('inline-flex');
+     }
+   };
 
-      const phoneEl = document.getElementById('link-coord-phone');
-      if (phoneEl) {
-        const dialable = (mentorProfile.coordinatorPhone || '').replace(/[^\d+]/g, '');
-        if (dialable.length >= 6) {
-          phoneEl.href = `tel:${dialable}`;
-          phoneEl.classList.remove('hidden');
-          phoneEl.classList.add('inline-flex');
-        } else {
-          phoneEl.href = '#';
-          phoneEl.classList.add('hidden');
-          phoneEl.classList.remove('inline-flex');
-        }
-      }
-    }
+   bindEmailLink('link-teacher-email', mentorProfile.teacherEmail);
+   bindEmailLink('link-chaplain-email', mentorProfile.chaplainEmail);
+   bindEmailLink('link-coord-email', mentorProfile.coordinatorEmail);
 
+   bindPhoneLink('link-school-phone', mentorProfile.schoolPhone);
+   bindPhoneLink('link-coord-phone', mentorProfile.coordinatorPhone);
+ }
+    
     function toggleProfileAccordion() {
       const body = document.getElementById('profile-accordion-body');
       const chevron = document.getElementById('profile-chevron');
@@ -2148,6 +2169,8 @@ function saveAndSyncSheetUrl() {
         if (parsed.coordinatorName !== undefined) mentorProfile.coordinatorName = parsed.coordinatorName;
         if (parsed.coordinatorEmail !== undefined) mentorProfile.coordinatorEmail = parsed.coordinatorEmail;
         if (parsed.coordinatorPhone !== undefined) mentorProfile.coordinatorPhone = parsed.coordinatorPhone;
+        if (parsed.school !== undefined) mentorProfile.school = parsed.school;
+        if (parsed.schoolPhone !== undefined) mentorProfile.schoolPhone = parsed.schoolPhone;
 
         // Populate input boxes & persist to localStorage
         document.getElementById('prof-school').value = mentorProfile.school || '';
@@ -2156,6 +2179,8 @@ function saveAndSyncSheetUrl() {
         document.getElementById('prof-coord').value = mentorProfile.coordinatorName || '';
         document.getElementById('prof-coord-email').value = mentorProfile.coordinatorEmail || '';
         document.getElementById('prof-coord-phone').value = mentorProfile.coordinatorPhone || '';
+        document.getElementById('prof-school').value = mentorProfile.school || '';
+        document.getElementById('prof-school-phone').value = mentorProfile.schoolPhone || '';
 
         saveProfileToStorage();
 
@@ -2206,17 +2231,18 @@ function exportSchoolPackTxt() {
    const formUrl = (document.getElementById('ms-form-url-input')?.value || localStorage.getItem('kc_ms_form_url') || MS_FORM_BASE_URL || '').trim();
   const schoolName = (mentorProfile.school || 'School').trim();
 
-   const lines = [
-     '# Kids COACH School Setup Pack',
-     `school: ${schoolName}`,
-     `chaplainName: ${(mentorProfile.chaplainName || '').trim()}`,
-     `chaplainEmail: ${(mentorProfile.chaplainEmail || '').trim()}`,
-     `coordinatorName: ${(mentorProfile.coordinatorName || '').trim()}`,
-     `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
-     `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
-     `sheetCsvUrl: ${sheetUrl}`,
-     `msFormBaseUrl: ${formUrl}`
-   ].join('\n');
+const lines = [
+  '# Kids COACH School Setup Pack',
+  `school: ${schoolName}`,
+  `schoolPhone: ${(mentorProfile.schoolPhone || '').trim()}`,
+  `chaplainName: ${(mentorProfile.chaplainName || '').trim()}`,
+  `chaplainEmail: ${(mentorProfile.chaplainEmail || '').trim()}`,
+  `coordinatorName: ${(mentorProfile.coordinatorName || '').trim()}`,
+  `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
+  `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
+  `sheetCsvUrl: ${sheetUrl}`,
+  `msFormBaseUrl: ${formUrl}`
+].join('\n');
 
       const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
