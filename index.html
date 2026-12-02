@@ -2063,15 +2063,23 @@ function saveProfileFromInputs() {
     }
 
 function resetDefaultSheetUrl() {
-  document.getElementById('sheet-csv-url-input').value = '';
-  localStorage.removeItem('kc_sheet_csv_url');
-  sheetActivities = [];
-  updatePoolStatusUI('offline');
-  generateFullSessionPlan();
-  renderLibrary();
-  showToast("Cleared school sheet URL — using Core Pool (24 activities).");
-}
+      const packDefaultUrl = (localStorage.getItem('kc_pack_default_sheet_url') || DEFAULT_SHEET_CSV_URL || '').trim();
+      document.getElementById('sheet-csv-url-input').value = packDefaultUrl;
 
+      if (packDefaultUrl) {
+        localStorage.setItem('kc_sheet_csv_url', packDefaultUrl);
+        fetchGoogleSheetActivities(packDefaultUrl);
+        showToast("Restored school pack default sheet URL.");
+      } else {
+        localStorage.removeItem('kc_sheet_csv_url');
+        sheetActivities = [];
+        updatePoolStatusUI('offline');
+        generateFullSessionPlan();
+        renderLibrary();
+        showToast("No school pack URL saved — cleared to Core Pool (24 activities).");
+      }
+    }
+    
     function saveAndSyncSheetUrl() {
       const url = document.getElementById('sheet-csv-url-input').value.trim();
       if (!url) return;
@@ -2121,10 +2129,11 @@ function resetDefaultSheetUrl() {
 
         saveProfileToStorage();
 
-        // Update & sync the school's Google Sheet CSV URL if included
+// Update & sync the school's Google Sheet CSV URL if included
         if (parsed.sheetCsvUrl) {
           document.getElementById('sheet-csv-url-input').value = parsed.sheetCsvUrl;
           localStorage.setItem('kc_sheet_csv_url', parsed.sheetCsvUrl);
+          localStorage.setItem('kc_pack_default_sheet_url', parsed.sheetCsvUrl);
           fetchGoogleSheetActivities(parsed.sheetCsvUrl);
         }
 
