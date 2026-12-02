@@ -839,24 +839,94 @@
 
         <div id="profile-accordion-body" class="p-4 border-t border-slate-100 space-y-4 hidden">
           <!-- Basic Session Context (Saved for Weekly Check-In Form) -->
+<!-- Row 1: Core Session Context -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Mentor's Name</label>
               <input type="text" id="profileMentorName" oninput="saveProfileFromInputs()" placeholder="e.g. First LastName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
             </div>
             <div>
-  <label class="block text-[11px] font-bold text-slate-600 mb-1">Participant's Initials (No Full Names)</label>
-  <input type="text" id="prof-initials" oninput="saveProfileFromInputs()" onblur="enforceInitialsInput(this)" maxlength="30" placeholder="e.g. J.S." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-coach-teal focus:bg-white">
-</div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Teacher / Chaplain Name</label>
-              <input type="text" id="prof-teacher" oninput="saveProfileFromInputs()" placeholder="e.g. Ms. Teacher" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Participant's Initials (No Full Names)</label>
+              <input type="text" id="prof-initials" oninput="saveProfileFromInputs()" onblur="enforceInitialsInput(this)" maxlength="30" placeholder="e.g. J.S." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-coach-teal focus:bg-white">
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Partner School</label>
-              <input type="text" id="prof-school" oninput="saveProfileFromInputs()" placeholder="Primary School" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
+              <input type="text" id="prof-school" oninput="saveProfileFromInputs()" placeholder="e.g. Primary School" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
             </div>
           </div>
+
+          <!-- Row 2: Key Contacts (Saved Locally with Clickable Email & Phone Actions) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+            <!-- 1. Teacher -->
+            <div class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] font-extrabold text-coach-navy flex items-center gap-1.5">
+                <i class="fa-solid fa-chalkboard-user text-coach-teal"></i> Teacher
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Teacher Name</label>
+                <input type="text" id="prof-teacher" oninput="saveProfileFromInputs()" placeholder="e.g. Ms. Smith" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label class="text-[10px] font-bold text-slate-500">Teacher Email</label>
+                  <a id="link-teacher-email" href="#" class="hidden text-[10px] font-bold text-coach-teal hover:underline items-center gap-1">
+                    <i class="fa-solid fa-envelope"></i> Email
+                  </a>
+                </div>
+                <input type="email" id="prof-teacher-email" oninput="saveProfileFromInputs()" placeholder="teacher@school.edu.au" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+            </div>
+
+            <!-- 2. Chaplain / Wellbeing Leader -->
+            <div class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] font-extrabold text-coach-navy flex items-center gap-1.5">
+                <i class="fa-solid fa-hand-holding-heart text-coach-teal"></i> Chaplain / Wellbeing Leader
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Name</label>
+                <input type="text" id="prof-chaplain" oninput="saveProfileFromInputs()" placeholder="e.g. Alex Taylor" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label class="text-[10px] font-bold text-slate-500">Email Address</label>
+                  <a id="link-chaplain-email" href="#" class="hidden text-[10px] font-bold text-coach-teal hover:underline items-center gap-1">
+                    <i class="fa-solid fa-envelope"></i> Email
+                  </a>
+                </div>
+                <input type="email" id="prof-chaplain-email" oninput="saveProfileFromInputs()" placeholder="chaplain@school.edu.au" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+            </div>
+
+            <!-- 3. Kids COACH Coordinator -->
+            <div class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] font-extrabold text-coach-navy flex items-center gap-1.5">
+                <i class="fa-solid fa-user-tie text-coach-teal"></i> Kids COACH Coordinator
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Coordinator Name</label>
+                <input type="text" id="prof-coord" oninput="saveProfileFromInputs()" placeholder="e.g. Sam Lee" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label class="text-[10px] font-bold text-slate-500">Coordinator Email</label>
+                  <a id="link-coord-email" href="#" class="hidden text-[10px] font-bold text-coach-teal hover:underline items-center gap-1">
+                    <i class="fa-solid fa-envelope"></i> Email
+                  </a>
+                </div>
+                <input type="email" id="prof-coord-email" oninput="saveProfileFromInputs()" placeholder="coordinator@org.org.au" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label class="text-[10px] font-bold text-slate-500">Mobile Phone</label>
+                  <a id="link-coord-phone" href="#" class="hidden text-[10px] font-bold text-emerald-700 hover:underline items-center gap-1">
+                    <i class="fa-solid fa-phone"></i> Call
+                  </a>
+                </div>
+                <input type="tel" id="prof-coord-phone" oninput="saveProfileFromInputs()" placeholder="e.g. 0400 123 456" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-coach-teal">
+              </div>
+            </div>
+          </div>
+
 
           <!-- Two-Way Interest Matching Selectors -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
@@ -979,7 +1049,7 @@
 
 <!-- Theme Filter Pills -->
 <div id="library-theme-pills" class="library-theme-grid pt-1"></div>
-
+      </div>
       <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
@@ -1470,7 +1540,7 @@
       fetchGoogleSheetActivities(savedUrl);
     };
 
-    // --- NAVIGATION ---
+// --- NAVIGATION ---
     function switchTab(tabId) {
       activeTab = tabId;
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
@@ -1499,7 +1569,12 @@
         mBtn.classList.add('text-coach-navy', 'font-extrabold');
       }
 
+      // Auto-refresh today's date if blank when switching to Check-In
       if (tabId === 'checkin') {
+        const dateEl = document.getElementById('ci-date');
+        if (dateEl && !dateEl.value) {
+          initDateDefault();
+        }
         updateMsFormHref();
       }
 
@@ -2485,7 +2560,7 @@ function renderLibraryThemes() {
     function syncProfileToCheckInInputs() {
       document.getElementById('checkinMentorName').value = mentorProfile.mentorName || '';
       document.getElementById('ci-initials').value = mentorProfile.initials || '';
-      document.getElementById('ci-teacher').value = mentorProfile.teacherName || '';
+      document.getElementById('ci-teacher').value = mentorProfile.teacherName || mentorProfile.chaplainName || '';
       document.getElementById('ci-school').value = mentorProfile.school || '';
     }
 
