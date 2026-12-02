@@ -2923,10 +2923,14 @@ function buildCheckInMailtoHref() {
       const urgentPrefix = (hasLowRating || hasRisks || hasMentorCheckInFlags) ? 'Urgent: ' : '';
       const subject = `${urgentPrefix}[${checkInState.triageAlert}] Kids COACH Check-In: ${school || 'Session'} (${initials}) - ${formattedDate || rawDate}`;
 
-      const bodyLines = [
+const bodyLines = [
         `Date Met: ${formattedDate || rawDate || 'N/A'}`,
         `Mentor: ${mentorName}`,
         `Mentee: ${initials}`,
+        `Triage Status: ${checkInState.triageAlert}`,
+        `Today's Session Rating: ${checkInState.SessionRating}/5`,
+        `Support Received: ${checkInState.supportRating}/5`,
+        `Preparedness: ${checkInState.equippedRating}/5`,
         `Mentor Check-In Flags: ${challenges}`,
         'Risks, Challenges or Follow-Up Needed:',
         risks || 'None noted',
@@ -2937,15 +2941,11 @@ function buildCheckInMailtoHref() {
         activities || 'N/A',
         '',
         `Teacher / Chaplain / Wellbeing: ${staff || 'N/A'}`,
-        `Triage Status: ${checkInState.triageAlert}`,
-        `Today's Session Rating: ${checkInState.SessionRating}/5`,
-        `Support Received: ${checkInState.supportRating}/5`,
-        `Preparedness: ${checkInState.equippedRating}/5`,
         '',
         'Kind regards,',
         mentorName
       ];
-
+  
       // Use %0D%0A (CRLF) so iOS Mail, Android Gmail, and Outlook render line breaks reliably
       const encodedSubject = encodeURIComponent(subject);
       const encodedBody = encodeURIComponent(bodyLines.join('\r\n'));
