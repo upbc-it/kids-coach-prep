@@ -114,7 +114,7 @@
     };
 
     // Published Google Sheet CSV Endpoint (Kids COACH Local Resource Bank)
-    const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRyZuqYNtMeKAAqJef6dMIyEetnqUzapcuE00B2WgRIukeUV_O5ul_lNOlyF6eXxGQRDKBdwhaSpP7/pub?gid=0&single=true&output=csv";
+    const DEFAULT_SHEET_CSV_URL = "";
 
     // Mentor Passions & Strengths (Up to 3)
     const MENTOR_STRENGTHS = [
@@ -1552,10 +1552,14 @@
       syncProfileToCheckInInputs();
       updateMsFormHref();
 
-      // Sync Live Google Sheet CSV
-      const savedUrl = localStorage.getItem('kc_sheet_csv_url') || DEFAULT_SHEET_CSV_URL;
-      document.getElementById('sheet-csv-url-input').value = savedUrl;
-      fetchGoogleSheetActivities(savedUrl);
+// Sync Live Google Sheet CSV only if configured via School Setup Pack or Sync modal
+const savedUrl = (localStorage.getItem('kc_sheet_csv_url') || '').trim();
+document.getElementById('sheet-csv-url-input').value = savedUrl;
+if (savedUrl) {
+  fetchGoogleSheetActivities(savedUrl);
+} else {
+  updatePoolStatusUI('offline');
+}
     };
 
 // --- NAVIGATION ---
@@ -2053,12 +2057,15 @@ function saveProfileFromInputs() {
       document.getElementById('sheet-sync-modal').classList.add('hidden');
     }
 
-    function resetDefaultSheetUrl() {
-      document.getElementById('sheet-csv-url-input').value = DEFAULT_SHEET_CSV_URL;
-      localStorage.setItem('kc_sheet_csv_url', DEFAULT_SHEET_CSV_URL);
-      fetchGoogleSheetActivities(DEFAULT_SHEET_CSV_URL);
-      showToast("Reset to default Local Resource Bank CSV.");
-    }
+function resetDefaultSheetUrl() {
+  document.getElementById('sheet-csv-url-input').value = '';
+  localStorage.removeItem('kc_sheet_csv_url');
+  sheetActivities = [];
+  updatePoolStatusUI('offline');
+  generateFullSessionPlan();
+  renderLibrary();
+  showToast("Cleared school sheet URL — using Core Pool (24 activities).");
+}
 
     function saveAndSyncSheetUrl() {
       const url = document.getElementById('sheet-csv-url-input').value.trim();
@@ -2067,6 +2074,90 @@ function saveProfileFromInputs() {
       closeSheetSyncModal();
       fetchGoogleSheetActivities(url);
       showToast("Syncing Google Sheet CSV...");
+    }
+
+    // --- SCHOOL SETUP PACK (.TXT) IMPORT & EXPORT ---
+    function handleSchoolPackUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result || '';
+        const parsed = {};
+
+        // Parse simple "key: value" lines (ignoring # comments and blank lines)
+        text.split(/\r?\n/).forEach(line => {
+          const trimmed = line.trim();
+          if (!trimmed || trimmed.startsWith('#')) return;
+          const colonIdx = trimmed.indexOf(':');
+          if (colonIdx > -1) {
+            const key = trimmed.slice(0, colonIdx).trim();
+            const val = trimmed.slice(colonIdx + 1).trim();
+            parsed[key] = val;
+          }
+        });
+
+        // Apply school/site defaults to mentorProfile
+        if (parsed.school !== undefined) mentorProfile.school = parsed.school;
+        if (parsed.chaplainName !== undefined) mentorProfile.chaplainName = parsed.chaplainName;
+        if (parsed.chaplainEmail !== undefined) mentorProfile.chaplainEmail = parsed.chaplainEmail;
+        if (parsed.coordinatorName !== undefined) mentorProfile.coordinatorName = parsed.coordinatorName;
+        if (parsed.coordinatorEmail !== undefined) mentorProfile.coordinatorEmail = parsed.coordinatorEmail;
+        if (parsed.coordinatorPhone !== undefined) mentorProfile.coordinatorPhone = parsed.coordinatorPhone;
+
+        // Populate input boxes & persist to localStorage
+        document.getElementById('prof-school').value = mentorProfile.school || '';
+        document.getElementById('prof-chaplain').value = mentorProfile.chaplainName || '';
+        document.getElementById('prof-chaplain-email').value = mentorProfile.chaplainEmail || '';
+        document.getElementById('prof-coord').value = mentorProfile.coordinatorName || '';
+        document.getElementById('prof-coord-email').value = mentorProfile.coordinatorEmail || '';
+        document.getElementById('prof-coord-phone').value = mentorProfile.coordinatorPhone || '';
+
+        saveProfileToStorage();
+
+        // Update & sync the school's Google Sheet CSV URL if included
+        if (parsed.sheetCsvUrl) {
+          document.getElementById('sheet-csv-url-input').value = parsed.sheetCsvUrl;
+          localStorage.setItem('kc_sheet_csv_url', parsed.sheetCsvUrl);
+          fetchGoogleSheetActivities(parsed.sheetCsvUrl);
+        }
+
+        // Reset file input so the same file can be re-imported if needed
+        event.target.value = '';
+        closeSheetSyncModal();
+        showToast(`Loaded ${mentorProfile.school || 'School'} setup pack!`);
+      };
+
+      reader.readAsText(file);
+    }
+
+    function exportSchoolPackTxt() {
+      const sheetUrl = (document.getElementById('sheet-csv-url-input')?.value || localStorage.getItem('kc_sheet_csv_url') || '').trim();      const schoolName = (mentorProfile.school || 'School').trim();
+
+      const lines = [
+        '# Kids COACH School Setup Pack',
+        `school: ${schoolName}`,
+        `chaplainName: ${(mentorProfile.chaplainName || '').trim()}`,
+        `chaplainEmail: ${(mentorProfile.chaplainEmail || '').trim()}`,
+        `coordinatorName: ${(mentorProfile.coordinatorName || '').trim()}`,
+        `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
+        `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
+        `sheetCsvUrl: ${sheetUrl}`
+      ].join('\n');
+
+      const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeFileName = schoolName.replace(/[^a-zA-Z0-9]/g, '') || 'KidsCOACH';
+      a.href = url;
+      a.download = `${safeFileName}-SchoolPack.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported ${safeFileName}-SchoolPack.txt`);
     }
 
     // --- SOURCE FILTER TOGGLE ---
