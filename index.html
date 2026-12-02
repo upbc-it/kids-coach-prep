@@ -845,9 +845,9 @@
               <input type="text" id="profileMentorName" oninput="saveProfileFromInputs()" placeholder="e.g. First LastName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Participant's Initials (No Full Names)</label>
-              <input type="text" id="prof-initials" oninput="saveProfileFromInputs()" maxlength="6" placeholder="e.g. J.S." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-coach-teal focus:bg-white">
-            </div>
+  <label class="block text-[11px] font-bold text-slate-600 mb-1">Participant's Initials (No Full Names)</label>
+  <input type="text" id="prof-initials" oninput="saveProfileFromInputs()" onblur="enforceInitialsInput(this)" maxlength="30" placeholder="e.g. J.S." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-coach-teal focus:bg-white">
+</div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Teacher / Chaplain Name</label>
               <input type="text" id="prof-teacher" oninput="saveProfileFromInputs()" placeholder="e.g. Ms. Teacher" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
@@ -1107,10 +1107,10 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">1. Mentor's Name *</label>
             <input type="text" id="checkinMentorName" oninput="handleCheckInFieldChange(true)" placeholder="e.g. First LastName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">2. Participant's Initials *</label>
-            <input type="text" id="ci-initials" oninput="handleCheckInFieldChange(true)" maxlength="6" placeholder="e.g. J.S." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-coach-teal focus:bg-white">
-          </div>
+         <div>
+  <label class="block text-xs font-bold text-slate-700 mb-1">2. Participant's Initials *</label>
+  <input type="text" id="ci-initials" oninput="handleCheckInFieldChange(true)" onblur="enforceInitialsInput(this)" maxlength="30" placeholder="e.g. J.S." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-coach-teal focus:bg-white">
+</div> 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">3. Teacher / Chaplain's Name</label>
             <input type="text" id="ci-teacher" oninput="handleCheckInFieldChange(true)" placeholder="Optional" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-coach-teal focus:bg-white">
@@ -1557,7 +1557,7 @@
     }
 
     // --- PERSISTENT MENTOR & MENTEE PROFILE (Preserves spaces in names!) ---
-    function loadProfileFromStorage() {
+function loadProfileFromStorage() {
       try {
         const saved = localStorage.getItem('kc_mentor_profile_v2');
         if (saved) {
@@ -1565,12 +1565,31 @@
         }
       } catch (e) {}
 
+      // Scrub any existing full name stored on the device down to initials
+      mentorProfile.initials = extractSafeInitials(mentorProfile.initials);
+
       document.getElementById('profileMentorName').value = mentorProfile.mentorName || '';
       document.getElementById('prof-initials').value = mentorProfile.initials || '';
       document.getElementById('prof-teacher').value = mentorProfile.teacherName || '';
       document.getElementById('prof-school').value = mentorProfile.school || 'Goodwood Primary';
       document.getElementById('prof-custom-hobby').value = mentorProfile.customHobby || '';
       updateProfileSummaryHeader();
+    }
+
+    function enforceInitialsInput(inputEl) {
+      const raw = inputEl.value;
+      if (!raw.trim()) return;
+
+      const wasFullName = looksLikeFullName(raw);
+      const safe = extractSafeInitials(raw);
+
+      inputEl.value = safe;
+      mentorProfile.initials = safe;
+      saveProfileToStorage();
+
+      if (wasFullName) {
+        showToast(`Privacy safeguard: converted to initials (${safe}) only.`);
+      }
     }
 
     function saveProfileToStorage() {
@@ -1582,6 +1601,39 @@
       updateMsFormHref();
     }
 
+    function extractSafeInitials(rawInput) {
+  const cleaned = (rawInput || '').trim().replace(/[^a-zA-Z\s.-]/g, '');
+  if (!cleaned) return '';
+
+  // Split by spaces, dots, or hyphens (e.g., "John Smith" -> ["John", "Smith"], "J.S." -> ["J", "S"])
+  const parts = cleaned.split(/[\s.-]+/).filter(Boolean);
+
+  if (parts.length >= 2) {
+    // First letter of first name + first letter of last name
+    const firstInitial = parts[0][0].toUpperCase();
+    const lastInitial = parts[parts.length - 1][0].toUpperCase();
+    return `${firstInitial}.${lastInitial}.`;
+  }
+
+  // Single token entered (e.g., "JS" or "John")
+  const single = parts[0].toUpperCase();
+  if (single.length === 2) {
+    return `${single[0]}.${single[1]}.`;
+  }
+  if (single.length > 2) {
+    // User typed a single full first name like "John" — reduce to "J."
+    return `${single[0]}.`;
+  }
+  return `${single}.`;
+}
+
+function looksLikeFullName(rawInput) {
+  const val = (rawInput || '').trim();
+  // True if there's a space with a 2+ letter word (e.g. "John Smith") or a single word 4+ letters (e.g. "Lucas")
+  return /\b[a-zA-Z]{3,}\b/.test(val);
+}
+
+    
     function saveProfileFromInputs() {
       mentorProfile.mentorName = document.getElementById('profileMentorName').value;
       mentorProfile.initials = document.getElementById('prof-initials').value.toUpperCase();
@@ -2474,11 +2526,11 @@ function renderLibraryThemes() {
       updateMsFormHref();
     }
 
-    function buildPreFilledMsFormUrl() {
+function buildPreFilledMsFormUrl() {
       const params = new URLSearchParams();
 
       const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
-      const initials = (document.getElementById('ci-initials')?.value || '').trim().toUpperCase();
+      const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '');
       const teacher = (document.getElementById('ci-teacher')?.value || '').trim();
       const school = (document.getElementById('ci-school')?.value || '').trim() || 'Goodwood Primary';
       const meetingDate = document.getElementById('ci-date')?.value || '';
@@ -2524,9 +2576,9 @@ function renderLibraryThemes() {
       }
     }
 
-    function buildPlainTextSummary() {
+function buildPlainTextSummary() {
       const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim() || 'Mentor';
-      const initials = (document.getElementById('ci-initials')?.value || '').trim().toUpperCase() || 'N/A';
+      const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '') || 'N/A';
       const school = (document.getElementById('ci-school')?.value || '').trim() || 'Goodwood Primary';
       const date = document.getElementById('ci-date')?.value || '';
       const activities = (document.getElementById('ci-activities')?.value || '').trim();
