@@ -2907,49 +2907,40 @@ function buildCheckInMailtoHref() {
       const activities = (document.getElementById('ci-activities')?.value || '').trim();
       const updates = (document.getElementById('ci-updates')?.value || '').trim();
       const risks = (document.getElementById('ci-risks')?.value || '').trim();
-      const anythingElse = (document.getElementById('ci-anything-else')?.value || '').trim();
       const challenges = checkInState.emotionalFlags.length > 0
         ? checkInState.emotionalFlags.join('; ')
         : 'None noted';
 
-      // Trigger 'Attention: ' prefix if any rating < 3, risks has text, or any Mentor Check-In box is checked
+      // Trigger 'Urgent: ' prefix if any rating < 3, meaningful risks exist, or any Mentor Check-In box is checked
       const hasLowRating = [
         checkInState.SessionRating,
         checkInState.supportRating,
         checkInState.equippedRating
       ].some(r => Number(r) < 3);
-      const hasRisks = risks.length > 0;
+      const hasRisks = risks.length > 0 && !/^(none|none noted|nil|n\/a|na|-)\.?$/i.test(risks);
       const hasMentorCheckInFlags = checkInState.emotionalFlags.length > 0;
 
-      const urgentPrefix = (hasLowRating || hasRisks || hasMentorCheckInFlags) ? 'Attention: ' : '';
+      const urgentPrefix = (hasLowRating || hasRisks || hasMentorCheckInFlags) ? 'Urgent: ' : '';
       const subject = `${urgentPrefix}[${checkInState.triageAlert}] Kids COACH Check-In: ${school || 'Session'} (${initials}) - ${formattedDate || rawDate}`;
 
       const bodyLines = [
-        'Hi Team,',
-        '',
-        'Here is the Kids COACH Weekly Check-In summary:',
-        '',
-        `School: ${school || 'N/A'}`,
-        `Teacher / Chaplain / Wellbeing: ${staff || 'N/A'}`,
-        `Participant Initials: ${initials}`,
         `Date Met: ${formattedDate || rawDate || 'N/A'}`,
-        `Triage Status: ${checkInState.triageAlert}`,
-        '',
-        `Today's Session Rating: ${checkInState.SessionRating}/5`,
-        `Support Received: ${checkInState.supportRating}/5`,
-        `Preparedness: ${checkInState.equippedRating}/5`,
+        `Mentor: ${mentorName}`,
+        `Mentee: ${initials}`,
+        `Mentor Check-In Flags: ${challenges}`,
+        'Risks, Challenges or Follow-Up Needed:',
+        risks || 'None noted',
+        'Session Updates & Highlights:',
+        updates || 'N/A',
         '',
         'Activities Used:',
         activities || 'N/A',
         '',
-        'Session Updates & Highlights:',
-        updates || 'N/A',
-        '',
-        'Risks, Challenges or Follow-Up Needed:',
-        risks || 'None noted',
-        '',
-        `Mentor Check-In Flags: ${challenges}`,
-        ...(anythingElse ? ['', 'Anything Else:', anythingElse] : []),
+        `Teacher / Chaplain / Wellbeing: ${staff || 'N/A'}`,
+        `Triage Status: ${checkInState.triageAlert}`,
+        `Today's Session Rating: ${checkInState.SessionRating}/5`,
+        `Support Received: ${checkInState.supportRating}/5`,
+        `Preparedness: ${checkInState.equippedRating}/5`,
         '',
         'Kind regards,',
         mentorName
