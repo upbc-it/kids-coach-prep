@@ -75,21 +75,15 @@
         padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)) !important;
       }
     }
-<!-- Enable full-screen standalone mode on iOS -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-
-<!-- Set the short name displayed under the iPhone home screen icon -->
-<meta name="apple-mobile-web-app-title" content="Kids COACH">
-
-<!-- Style the top iPhone status bar (time, battery, Wi-Fi) -->
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-<!-- High-res icon for the iPhone home screen (Apple ignores manifest icons) -->
-<link rel="apple-touch-icon" href="icon-192.png">
-
-    
+   
   </style>
+  <!-- Theme & iOS Web App Tags -->
+  <meta name="theme-color" content="#0f294a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kids COACH">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 
 <body class="h-full flex flex-col font-sans antialiased bg-slate-50 text-slate-800 pb-36 sm:pb-12">
@@ -1174,7 +1168,7 @@
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-bold text-slate-700">Activities Used Today</label>
               <button type="button" onclick="sendPlanToCheckIn()" class="text-[11px] font-bold text-coach-teal hover:underline">
-                <i class="fa-solid fa-rotate mr-1"></i>Refresh from Session Builder
+                <i class="fa-solid fa-rotate mr-1"></i>Fill from Session Builder
               </button>
             </div>
             <textarea id="ci-activities" rows="2" oninput="handleCheckInFieldChange(false)" placeholder="Activities played or discussed..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs focus:outline-none focus:border-coach-teal focus:bg-white"></textarea>
@@ -2038,7 +2032,6 @@ document.getElementById('gear-filter-pills').innerHTML = GEARS.map(g => {
         }
       });
       renderSessionPlanSlots();
-      syncPlanToCheckInField();
     }
 
     function shuffleSingleSlot(slotName) {
@@ -2051,7 +2044,6 @@ document.getElementById('gear-filter-pills').innerHTML = GEARS.map(g => {
       const alternatives = pool.filter(a => a.id !== currentId);
       currentPlan[slotName] = alternatives[Math.floor(Math.random() * alternatives.length)];
       renderSessionPlanSlots();
-      syncPlanToCheckInField();
     }
 
     function shuffleAllSlots() {
@@ -2066,7 +2058,6 @@ document.getElementById('gear-filter-pills').innerHTML = GEARS.map(g => {
         }
       });
       renderSessionPlanSlots();
-      syncPlanToCheckInField();
       showToast("Session plan shuffled!");
     }
 
@@ -2076,7 +2067,6 @@ document.getElementById('gear-filter-pills').innerHTML = GEARS.map(g => {
       const matchInfo = scoreActivityMatch(act);
       currentPlan[act.slot] = { ...act, _matchInfo: matchInfo };
       renderSessionPlanSlots();
-      syncPlanToCheckInField();
       switchTab('builder');
       showToast(`Loaded "${act.title}" into ${act.slot} slot!`);
     }
