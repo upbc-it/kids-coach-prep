@@ -95,13 +95,11 @@
   <script>
     // Official Kids COACH Microsoft Forms Endpoint & Parameter IDs
     const MS_FORM_BASE_URL = "";
-    const MS_FORM_FIELDS = {
+const MS_FORM_FIELDS = {
       mentorName: "r58065c29ddff48e092e61bc89d37b520",
       participantInitials: "r33c33df6e5b4466ba7b3a363f147f78b",
-      teacherName: "rbf43c93030e3448bb8c9a749dec779e1",
-      teacherEmail: "r64115732e9aa47599f3289543a145f7f",
-      chaplainEmail: "rea5dc251c09f4e2998590ba617b52fd9",
-      school: "r1ef84784ef4642b4811f7b8c830b8475",
+      school: "r967d65fd8db948e2adbfbcf812d10b80",
+      teacherName: "rede062b360be44dbb12c3a2e791996c1",
       meetingDate: "rf58bbace3c9f494e8f631b1f5aed5407",
       SessionRating: "rb67034c90bda493a9edbeac5273f7555",
       activities: "rd8bee3aee08a40fd902e19937898af41",
@@ -2857,17 +2855,13 @@ function buildPreFilledMsFormUrl() {
       if (!storedBase) return '#';
       if (storedBase.includes('&')) storedBase = storedBase.split('&')[0];
 
-      // Safely join parameters whether the pasted URL already has a '?' or not
       const separator = storedBase.includes('?') ? '&' : '?';
       const params = new URLSearchParams();
-      // ... rest of your existing parameter-building lines ...
 
       const mentorName = (document.getElementById('checkinMentorName')?.value || '').trim();
       const initials = extractSafeInitials(document.getElementById('ci-initials')?.value || '');
-      const teacher = (document.getElementById('ci-teacher')?.value || '').trim();
-      const teacherEmail = (mentorProfile.teacherEmail || '').trim();
-      const chaplainEmail = (mentorProfile.chaplainEmail || '').trim();
       const school = (document.getElementById('ci-school')?.value || '').trim();
+      const teacher = (document.getElementById('ci-teacher')?.value || '').trim();
       const meetingDate = document.getElementById('ci-date')?.value || '';
       const rawActivities = (document.getElementById('ci-activities')?.value || '').trim();
       const rawUpdates = (document.getElementById('ci-updates')?.value || '').trim();
@@ -2878,12 +2872,10 @@ function buildPreFilledMsFormUrl() {
 
       if (mentorName) params.set(MS_FORM_FIELDS.mentorName, mentorName);
       if (initials) params.set(MS_FORM_FIELDS.participantInitials, initials);
+      if (school) params.set(MS_FORM_FIELDS.school, school);
       if (teacher) params.set(MS_FORM_FIELDS.teacherName, teacher);
-      if (teacherEmail) params.set(MS_FORM_FIELDS.teacherEmail, teacherEmail);
-      if (chaplainEmail) params.set(MS_FORM_FIELDS.chaplainEmail, chaplainEmail);
 
-      // School & Date require JSON quote-wrapped strings in Microsoft Forms pre-fill URLs
-      if (school) params.set(MS_FORM_FIELDS.school, JSON.stringify(school));
+      // Date requires a JSON quote-wrapped string in Microsoft Forms pre-fill URLs
       if (meetingDate) params.set(MS_FORM_FIELDS.meetingDate, JSON.stringify(meetingDate));
 
       params.set(MS_FORM_FIELDS.SessionRating, String(checkInState.SessionRating));
