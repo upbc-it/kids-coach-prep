@@ -1236,6 +1236,9 @@ function renderDiscoverGrid() {
     ? DISCOVER_ME_CARDS
     : DISCOVER_ME_CARDS.filter(c => c.category === currentDiscoverCategory);
 
+  const countEl = document.getElementById('discover-filtered-count');
+  if (countEl) countEl.innerText = pool.length;
+
   document.getElementById('discover-cards-grid').innerHTML = pool.map(c => `
     <button type="button" onclick="selectDiscoverCard('${c.id}')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-coach-teal bg-slate-50 hover:bg-[#EBF5FC]/40 transition-all flex items-center justify-between gap-2">
       <span class="text-xs font-bold text-slate-800">${escapeHtml(c.text)}</span>
