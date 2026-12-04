@@ -608,7 +608,11 @@ function resetDefaultSheetUrl() {
 function saveAndSyncSheetUrl() {
   const url = document.getElementById('sheet-csv-url-input').value.trim();
   let formUrl = (document.getElementById('ms-form-url-input')?.value || '').trim();
-  if (formUrl.includes('&')) formUrl = formUrl.split('&')[0];
+if (/docs\.google\.com\/forms|forms\.gle/i.test(formUrl)) {
+  formUrl = formUrl.split('?')[0];
+} else if (formUrl.includes('&')) {
+  formUrl = formUrl.split('&')[0];
+}
 
   if (formUrl) {
     localStorage.setItem('kc_ms_form_url', formUrl);
@@ -691,9 +695,11 @@ function handleSchoolPackUpload(event) {
       renderLibrary();
     }
 
-    // Extract clean MS Form base URL (keeps ?id=... while stripping any accidental pre-fill parameters)
+ // Extract clean Form base URL (keeps ?id=... for MS Forms, strips ?usp=... for Google Forms)
     let newFormUrl = (parsed.msFormBaseUrl || '').trim();
-    if (newFormUrl.includes('&')) {
+    if (/docs\.google\.com\/forms|forms\.gle/i.test(newFormUrl)) {
+      newFormUrl = newFormUrl.split('?')[0];
+    } else if (newFormUrl.includes('&')) {
       newFormUrl = newFormUrl.split('&')[0];
     }
 
@@ -1463,7 +1469,15 @@ function toggleEmotionalFlag(flag) {
 function buildPreFilledMsFormUrl() {
   let storedBase = (localStorage.getItem('kc_ms_form_url') || MS_FORM_BASE_URL || '').trim();
   if (!storedBase) return '#';
-  if (storedBase.includes('&')) storedBase = storedBase.split('&')[0];
+
+  const isGoogleForm = /docs\.google\.com\/forms|forms\.gle/i.test(storedBase);
+
+  // Clean base URL: keep ?id=... for MS Forms, strip ?usp=... for Google Forms
+  if (isGoogleForm) {
+    storedBase = storedBase.split('?')[0];
+  } else if (storedBase.includes('&')) {
+    storedBase = storedBase.split('&')[0];
+  }
 
   const separator = storedBase.includes('?') ? '&' : '?';
   const params = new URLSearchParams();
@@ -1477,29 +1491,51 @@ function buildPreFilledMsFormUrl() {
   const rawUpdates = (document.getElementById('ci-updates')?.value || '').trim();
   const risks = (document.getElementById('ci-risks')?.value || '').trim();
   const anythingElse = (document.getElementById('ci-anything-else')?.value || '').trim();
-
   const updatesCombined = `[${checkInState.triageAlert}] ${rawUpdates}`.trim();
 
-  if (mentorName) params.set(MS_FORM_FIELDS.mentorName, mentorName);
-  if (initials) params.set(MS_FORM_FIELDS.participantInitials, initials);
-  if (school) params.set(MS_FORM_FIELDS.school, school);
-  if (teacher) params.set(MS_FORM_FIELDS.teacherName, teacher);
+  if (isGoogleForm) {
+    // --- GOOGLE FORMS PRE-FILL FORMAT ---
+    params.set('usp', 'pp_url');
+    if (mentorName) params.set(GOOGLE_FORM_FIELDS.mentorName, mentorName);
+    if (initials) params.set(GOOGLE_FORM_FIELDS.participantInitials, initials);
+    if (school) params.set(GOOGLE_FORM_FIELDS.school, school);
+    if (teacher) params.set(GOOGLE_FORM_FIELDS.teacherName, teacher);
+    if (meetingDate) params.set(GOOGLE_FORM_FIELDS.meetingDate, meetingDate);
 
-  // Date requires a JSON quote-wrapped string in Microsoft Forms pre-fill URLs
-  if (meetingDate) params.set(MS_FORM_FIELDS.meetingDate, JSON.stringify(meetingDate));
+    params.set(GOOGLE_FORM_FIELDS.SessionRating, String(checkInState.SessionRating));
+    if (rawActivities) params.set(GOOGLE_FORM_FIELDS.activities, rawActivities);
+    if (updatesCombined) params.set(GOOGLE_FORM_FIELDS.updates, updatesCombined);
+    if (risks) params.set(GOOGLE_FORM_FIELDS.risks, risks);
 
-  params.set(MS_FORM_FIELDS.SessionRating, String(checkInState.SessionRating));
-  if (rawActivities) params.set(MS_FORM_FIELDS.activities, rawActivities);
-  if (updatesCombined) params.set(MS_FORM_FIELDS.updates, updatesCombined);
-  if (risks) params.set(MS_FORM_FIELDS.risks, risks);
+    // Google Forms checkboxes take repeated entry.ID=Value parameters
+    checkInState.emotionalFlags.forEach(flag => {
+      params.append(GOOGLE_FORM_FIELDS.emotionalCheckIn, flag);
+    });
 
-  if (checkInState.emotionalFlags.length > 0) {
-    params.set(MS_FORM_FIELDS.emotionalCheckIn, JSON.stringify(JSON.stringify(checkInState.emotionalFlags)));
+    params.set(GOOGLE_FORM_FIELDS.supportRating, String(checkInState.supportRating));
+    params.set(GOOGLE_FORM_FIELDS.equippedRating, String(checkInState.equippedRating));
+    if (anythingElse) params.set(GOOGLE_FORM_FIELDS.anythingElse, anythingElse);
+  } else {
+    // --- MICROSOFT FORMS PRE-FILL FORMAT ---
+    if (mentorName) params.set(MS_FORM_FIELDS.mentorName, mentorName);
+    if (initials) params.set(MS_FORM_FIELDS.participantInitials, initials);
+    if (school) params.set(MS_FORM_FIELDS.school, school);
+    if (teacher) params.set(MS_FORM_FIELDS.teacherName, teacher);
+    if (meetingDate) params.set(MS_FORM_FIELDS.meetingDate, JSON.stringify(meetingDate));
+
+    params.set(MS_FORM_FIELDS.SessionRating, String(checkInState.SessionRating));
+    if (rawActivities) params.set(MS_FORM_FIELDS.activities, rawActivities);
+    if (updatesCombined) params.set(MS_FORM_FIELDS.updates, updatesCombined);
+    if (risks) params.set(MS_FORM_FIELDS.risks, risks);
+
+    if (checkInState.emotionalFlags.length > 0) {
+      params.set(MS_FORM_FIELDS.emotionalCheckIn, JSON.stringify(JSON.stringify(checkInState.emotionalFlags)));
+    }
+
+    params.set(MS_FORM_FIELDS.supportRating, String(checkInState.supportRating));
+    params.set(MS_FORM_FIELDS.equippedRating, String(checkInState.equippedRating));
+    if (anythingElse) params.set(MS_FORM_FIELDS.anythingElse, anythingElse);
   }
-
-  params.set(MS_FORM_FIELDS.supportRating, String(checkInState.supportRating));
-  params.set(MS_FORM_FIELDS.equippedRating, String(checkInState.equippedRating));
-  if (anythingElse) params.set(MS_FORM_FIELDS.anythingElse, anythingElse);
 
   const queryString = params.toString().replace(/\+/g, '%20');
   return `${storedBase}${separator}${queryString}`;

@@ -21,6 +21,23 @@ const MS_FORM_FIELDS = {
   anythingElse: "rd0824613595f4149897a392d8e7ce4ca"
 };
 
+// Google Forms Parameter IDs (Matches Kids COACH Google Form Check-In)
+const GOOGLE_FORM_FIELDS = {
+  mentorName: "entry.1091680533",
+  participantInitials: "entry.479763600",
+  school: "entry.1628379393",
+  teacherName: "entry.450003650",
+  meetingDate: "entry.433912260",
+  SessionRating: "entry.1373827576",
+  activities: "entry.137246771",
+  updates: "entry.683909346",
+  risks: "entry.1323445959",
+  emotionalCheckIn: "entry.1294294284",
+  supportRating: "entry.2055262890",
+  equippedRating: "entry.1264360299",
+  anythingElse: "entry.1237006724"
+};
+
 // Published Google Sheet CSV Endpoint (Kids COACH Local Resource Bank)
 const DEFAULT_SHEET_CSV_URL = "";
 
