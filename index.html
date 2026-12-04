@@ -382,13 +382,13 @@
          ========================================== -->
     <section id="view-cards" class="view-section space-y-6 hidden">
 
-      <!-- DECK 1: TRICKY SITUATIONS (12 Fictional Scenarios + Think of Three) -->
+      <!-- DECK 1: TRICKY SITUATIONS (Fictional Scenarios + Think of Three) -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800">Toolkit Card Deck • Pages 26–27</span>
             <h2 class="text-base sm:text-lg font-extrabold text-coach-navy mt-1">Tricky Situations Cards</h2>
-            <p class="text-xs text-slate-500">Cut-out cards for practising safe and helpful choices. A child may pass or choose another card.</p>
+            <p class="text-xs text-slate-500">cards for practising safe and helpful choices. A child may pass or choose another card.</p>
           </div>
           <button type="button" onclick="drawRandomTrickyCard()" class="touch-target px-4 py-2 rounded-xl bg-coach-navy hover:bg-coach-navyLight text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs shrink-0">
             <i class="fa-solid fa-shuffle"></i> Draw Random Card
@@ -399,7 +399,7 @@
         <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 border-2 border-amber-200 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <span id="tricky-card-badge" class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-lg">
-              SITUATION 1 OF 12
+              SITUATION 1
             </span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="stepTrickyCard(-1)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-amber-900 hover:bg-amber-100 flex items-center justify-center text-xs" title="Previous Card">
@@ -438,16 +438,16 @@
           </div>
         </div>
 
-        <!-- Quick Grid of All 12 Tricky Situations -->
+        <!-- Quick Grid of Tricky Situations -->
         <details class="group">
           <summary class="cursor-pointer text-xs font-bold text-coach-navy hover:text-coach-teal flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-table-cells"></i> View All 12 Tricky Situation Cards
+            <i class="fa-solid fa-table-cells"></i> View All Tricky Situation Cards
           </summary>
           <div id="all-tricky-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-3"></div>
         </details>
       </div>
 
-      <!-- DECK 2: DISCOVER ME PROMPT CARDS (16 Prompts across Light, Discover, Dream, Grow) -->
+      <!-- DECK 2: DISCOVER ME PROMPT CARDS (Prompts across Light, Discover, Dream, Grow) -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
@@ -478,6 +478,47 @@
         <div id="discover-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
+      <!-- DECK 3: FUNNY & RANDOM CARDS (Silly questions in 4 Categories) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800">Toolkit Card Deck • Collection 2</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-coach-navy mt-1">Funny &amp; Random Cards</h2>
+            <p class="text-xs text-slate-500">Pure silliness to spark laughter and connection. Both mentor and child may answer—or pass!</p>
+          </div>
+          <button type="button" onclick="drawRandomFunnyCard()" class="touch-target px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs shrink-0">
+            <i class="fa-solid fa-shuffle"></i> Draw Random Card
+          </button>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="funny-category-pills" class="flex items-center gap-2 flex-wrap"></div>
+
+        <!-- Spotlight Drawn Funny Card -->
+        <div class="bg-gradient-to-br from-purple-50 to-fuchsia-50/70 border-2 border-purple-200 rounded-2xl p-5 text-center space-y-2.5">
+          <span id="funny-card-cat" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-purple-600 text-white">
+            TOTALLY RIDICULOUS
+          </span>
+          <p id="funny-card-text" class="text-lg sm:text-xl font-extrabold text-coach-navy py-2 leading-snug">
+            "If your belly button was a button, what silly thing would happen when you pressed it?"
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-purple-900 font-semibold pt-1">
+            <span class="bg-white/80 border border-purple-200 px-2.5 py-0.5 rounded-lg">Double Trouble: Both answer</span>
+            <span class="bg-white/80 border border-purple-200 px-2.5 py-0.5 rounded-lg">Change It: Make it sillier</span>
+            <span class="bg-white/80 border border-purple-200 px-2.5 py-0.5 rounded-lg">Pass: Pick another anytime</span>
+          </div>
+        </div>
+
+        <!-- Collapsible Grid of All Filtered Funny & Random Cards -->
+        <details class="group">
+          <summary class="cursor-pointer text-xs font-bold text-coach-navy hover:text-purple-700 flex items-center gap-1.5 py-1">
+            <i class="fa-solid fa-table-cells"></i> View All <span id="funny-filtered-count">56</span> Funny &amp; Random Cards
+          </summary>
+          <div id="funny-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3"></div>
+        </details>
+      </div>
+
+      
     </section>
 
     <!-- ==========================================
