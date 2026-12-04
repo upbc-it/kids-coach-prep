@@ -569,12 +569,12 @@ function updatePoolStatusUI(state) {
 
   if (state === 'connected') {
     statusText.innerText = `Live Sheet Synced (${localCount} local activities)`;
-    if (modalHeadline) modalHeadline.innerText = `Live Sheet Synced (${localCount} local activities + 24 Toolkit Activities)`;
+    if (modalHeadline) modalHeadline.innerText = `Live Sheet Synced (${localCount} local activities + Toolkit Activities)`;
   } else if (state === 'syncing') {
     statusText.innerText = `Syncing Sheet...`;
   } else {
     statusText.innerText = `Offline / Core Pool`;
-    if (modalHeadline) modalHeadline.innerText = `Offline / Core Pool (24 Toolkit Activities)`;
+    if (modalHeadline) modalHeadline.innerText = `Offline / Core Toolkit Activities)`;
   }
 }
 
@@ -764,7 +764,7 @@ function cycleSourceFilter() {
 
   const labelMap = {
     all: 'All Resources',
-    toolkit: 'Core Toolkit (24)',
+    toolkit: 'Core Toolkit',
     local: 'Local Mentor Bank Only'
   };
   const labelText = labelMap[sourceFilterMode];
