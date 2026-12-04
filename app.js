@@ -24,6 +24,7 @@ let currentPlan = {
 // Card Deck State
 let currentTrickyIndex = 0;
 let currentDiscoverCategory = 'All';
+let currentFunnyCategory = 'All';
 
 // Persistent Mentor & Mentee Profile
 let mentorProfile = {
@@ -69,7 +70,9 @@ window.onload = function() {
   renderTrickyCardSpotlight();
   renderAllTrickyGrid();
   renderDiscoverCategories();
-  renderDiscoverGrid();
+renderDiscoverGrid();
+renderFunnyCategories();
+renderFunnyGrid();
   renderCheckInControls();
   syncProfileToCheckInInputs();
   updateMsFormHref();
@@ -1240,6 +1243,67 @@ function renderDiscoverGrid() {
     </button>
   `).join('');
 }
+
+function renderFunnyCategories() {
+  const cats = ['All', 'Totally Ridiculous', 'Animal Madness', 'Weird & Wonderful', 'Would You Rather?'];
+  const el = document.getElementById('funny-category-pills');
+  if (!el) return;
+  el.innerHTML = cats.map(cat => {
+    const active = currentFunnyCategory === cat;
+    return `
+      <button type="button" onclick="setFunnyCategory('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+        active
+          ? 'bg-purple-600 text-white border-purple-600'
+          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+      }">
+        ${escapeHtml(cat)}
+      </button>
+    `;
+  }).join('');
+}
+
+function setFunnyCategory(cat) {
+  currentFunnyCategory = cat;
+  renderFunnyCategories();
+  drawRandomFunnyCard();
+  renderFunnyGrid();
+}
+
+function drawRandomFunnyCard() {
+  const pool = currentFunnyCategory === 'All'
+    ? FUNNY_RANDOM_CARDS
+    : FUNNY_RANDOM_CARDS.filter(c => c.category === currentFunnyCategory);
+  if (pool.length === 0) return;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('funny-card-cat').innerText = chosen.category.toUpperCase();
+  document.getElementById('funny-card-text').innerText = `"${chosen.text}"`;
+}
+
+function selectFunnyCard(id) {
+  const found = FUNNY_RANDOM_CARDS.find(c => c.id === id);
+  if (!found) return;
+  document.getElementById('funny-card-cat').innerText = found.category.toUpperCase();
+  document.getElementById('funny-card-text').innerText = `"${found.text}"`;
+}
+
+function renderFunnyGrid() {
+  const pool = currentFunnyCategory === 'All'
+    ? FUNNY_RANDOM_CARDS
+    : FUNNY_RANDOM_CARDS.filter(c => c.category === currentFunnyCategory);
+
+  const countEl = document.getElementById('funny-filtered-count');
+  if (countEl) countEl.innerText = pool.length;
+
+  const grid = document.getElementById('funny-cards-grid');
+  if (!grid) return;
+  grid.innerHTML = pool.map(c => `
+    <button type="button" onclick="selectFunnyCard('${c.id}')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-purple-400 bg-slate-50 hover:bg-purple-50/40 transition-all flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-slate-800">${escapeHtml(c.text)}</span>
+      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white border border-slate-200 text-purple-700 shrink-0">${escapeHtml(c.category)}</span>
+    </button>
+  `).join('');
+}
+
 
 // --- WEEKLY CHECK-IN AUTO-FILL (MICROSOFT FORMS) ---
 function initDateDefault() {
