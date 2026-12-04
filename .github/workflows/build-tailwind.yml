@@ -1,0 +1,39 @@
+name: Build Tailwind CSS
+
+on:
+  push:
+    branches: [dev, main]
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'toolkit-data.js'
+      - 'input.css'
+      - '.github/workflows/build-tailwind.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Tailwind CSS CLI
+        run: |
+          curl -sLO https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64
+          chmod +x tailwindcss-linux-x64
+
+      - name: Compile minified tailwind.css
+        run: ./tailwindcss-linux-x64 -i input.css -o tailwind.css --minify
+
+      - name: Commit compiled tailwind.css if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tailwind.css
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rebuild tailwind.css [skip ci]"
+            git push
+          fi

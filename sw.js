@@ -4,7 +4,11 @@ const CORE_ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './styles.css',
+  './toolkit-data.js',
+  './app.js',
+  './tailwind.css'
 ];
 
 // 1. Install: Pre-cache core app shell so it works offline immediately
