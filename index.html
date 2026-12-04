@@ -77,7 +77,7 @@
         <!-- Safeguarding & Mentor Quick Guide Button -->
         <button type="button" onclick="openSafeguardingModal()" class="touch-target px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition-colors" title="Safeguarding & Mentor Quick Guide">
           <i class="fa-solid fa-shield-heart"></i>
-          <span class="hidden md:inline">Safeguarding & Guide</span>
+          <span class="hidden md:inline">Mentor Guide & Safeguarding</span>
         </button>
       </div>
     </div>
@@ -353,7 +353,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-coach-navy">Kids Mentor Activity Library</h2>
-            <p class="text-xs text-slate-500">All 24 toolkit activities (Ages 7–11) + approved Local Mentor Bank rows.</p>
+            <p class="text-xs text-slate-500">Core toolkit activities (Ages 7–11) + approved Local Mentor Bank rows.</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="cycleSourceFilter()" id="lib-source-btn" class="touch-target px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold flex items-center gap-1.5">
@@ -382,13 +382,13 @@
          ========================================== -->
     <section id="view-cards" class="view-section space-y-6 hidden">
 
-      <!-- DECK 1: TRICKY SITUATIONS (12 Fictional Scenarios + Think of Three) -->
+      <!-- DECK 1: TRICKY SITUATIONS (Fictional Scenarios + Think of Three) -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800">Toolkit Card Deck • Pages 26–27</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800">Toolkit Card Deck</span>
             <h2 class="text-base sm:text-lg font-extrabold text-coach-navy mt-1">Tricky Situations Cards</h2>
-            <p class="text-xs text-slate-500">Cut-out cards for practising safe and helpful choices. A child may pass or choose another card.</p>
+            <p class="text-xs text-slate-500">cards for practising safe and helpful choices. A child may pass or choose another card.</p>
           </div>
           <button type="button" onclick="drawRandomTrickyCard()" class="touch-target px-4 py-2 rounded-xl bg-coach-navy hover:bg-coach-navyLight text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs shrink-0">
             <i class="fa-solid fa-shuffle"></i> Draw Random Card
@@ -399,7 +399,7 @@
         <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 border-2 border-amber-200 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <span id="tricky-card-badge" class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-lg">
-              SITUATION 1 OF 12
+              SITUATION 1
             </span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="stepTrickyCard(-1)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-amber-900 hover:bg-amber-100 flex items-center justify-center text-xs" title="Previous Card">
@@ -438,20 +438,20 @@
           </div>
         </div>
 
-        <!-- Quick Grid of All 12 Tricky Situations -->
+        <!-- Quick Grid of Tricky Situations -->
         <details class="group">
           <summary class="cursor-pointer text-xs font-bold text-coach-navy hover:text-coach-teal flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-table-cells"></i> View All 12 Tricky Situation Cards
+            <i class="fa-solid fa-table-cells"></i> View All Tricky Situation Cards
           </summary>
           <div id="all-tricky-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-3"></div>
         </details>
       </div>
 
-      <!-- DECK 2: DISCOVER ME PROMPT CARDS (16 Prompts across Light, Discover, Dream, Grow) -->
+      <!-- DECK 2: DISCOVER ME PROMPT CARDS (Prompts across Light, Discover, Dream, Grow) -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-[#D8ECFA] text-coach-teal">Toolkit Card Deck • Pages 27–28</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-[#D8ECFA] text-coach-teal">Toolkit Card Deck</span>
             <h2 class="text-base sm:text-lg font-extrabold text-coach-navy mt-1">Discover Me Prompt Cards</h2>
             <p class="text-xs text-slate-500">Optional conversation cards. Both mentor and child may answer. Anyone may pass.</p>
           </div>
@@ -474,10 +474,66 @@
           <p class="text-[11px] text-slate-500">Both mentor and child may answer • Anyone may pass</p>
         </div>
 
-        <!-- Grid of Filtered Prompts -->
-        <div id="discover-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+<!-- Collapsible Grid of Filtered Prompts -->
+        <details class="group">
+          <summary class="cursor-pointer text-xs font-bold text-coach-navy hover:text-coach-teal flex items-center gap-1.5 py-1">
+            <i class="fa-solid fa-table-cells"></i> View All <span id="discover-filtered-count">26</span> Discover Me Prompt Cards
+          </summary>
+          <div id="discover-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3"></div>
+        </details>
+
+      <!-- DECK 3: FUNNY & RANDOM CARDS (Silly Questions across 4 Categories) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800">Toolkit Card Deck • Collection 2</span>
+              <button type="button" onclick="openActivityFromCard('tk_49')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#EBF5FC] text-coach-teal border border-[#B6DAF5] hover:bg-[#DCEEFB] transition-colors" title="View Activity #49: Funny & Random in Library">
+                <i class="fa-solid fa-link"></i> Pairs with Activity #49: Funny &amp; Random
+              </button>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-coach-navy mt-1">Funny &amp; Random Cards</h2>
+            <p class="text-xs text-slate-500">Use these cards with Activity #49 (Funny &amp; Random). Both mentor and child may answer—or pass!</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="useActivityInPlan('tk_49')" class="touch-target px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-coach-navy border border-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors" title="Load Activity #49 into today's Connect slot">
+              <i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i>
+              <span class="hidden sm:inline">Use Activity #49</span>
+            </button>
+            <button type="button" onclick="drawRandomFunnyCard()" class="touch-target px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs">
+              <i class="fa-solid fa-shuffle"></i> Draw Random Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="funny-category-pills" class="flex items-center gap-2 flex-wrap"></div>
+
+        <!-- Spotlight Drawn Funny Card -->
+        <div class="bg-gradient-to-br from-purple-50 to-fuchsia-50/70 border-2 border-purple-200 rounded-2xl p-5 text-center space-y-2.5">
+          <span id="funny-card-cat" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-purple-600 text-white">
+            TOTALLY RIDICULOUS
+          </span>
+          <p id="funny-card-text" class="text-lg sm:text-xl font-extrabold text-coach-navy py-2 leading-snug">
+            "If your belly button was a button, what silly thing would happen when you pressed it?"
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-purple-900 font-semibold pt-1">
+            <span class="bg-white/80 border border-purple-200 px-2.5 py-0.5 rounded-lg">Double Trouble: Both answer</span>
+            <span class="bg-white/80 border border-purple-200 px-2.5 py-0.5 rounded-lg">Change It: Make it sillier</span>
+            <span class="bg-white/80 border border-purple-200 px-2.5 py-0.5 rounded-lg">Pass: Pick another anytime</span>
+          </div>
+        </div>
+
+        <!-- Collapsible Grid of All Filtered Funny & Random Cards -->
+        <details class="group">
+          <summary class="cursor-pointer text-xs font-bold text-coach-navy hover:text-purple-700 flex items-center gap-1.5 py-1">
+            <i class="fa-solid fa-table-cells"></i> View All <span id="funny-filtered-count">56</span> Funny &amp; Random Cards
+          </summary>
+          <div id="funny-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3"></div>
+        </details>
       </div>
 
+      
     </section>
 
     <!-- ==========================================
@@ -623,7 +679,7 @@
 
   <!-- ==========================================
        MODAL 1: SAFEGUARDING & MENTOR QUICK GUIDE
-       (Extracted from Pages 2-4 of Toolkit)
+  
        ========================================== -->
   <div id="safeguarding-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
     <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -667,7 +723,7 @@
           <div class="bg-[#EBF5FC]/70 border border-[#B6DAF5] rounded-2xl p-3.5 space-y-1.5">
             <div class="font-extrabold text-coach-teal">What Helps in Every Session</div>
             <ul class="list-disc list-inside space-y-0.5 text-slate-700">
-              <li>Offer two or three activity choices.</li>
+              <li>Offer two or three activity choices. “What do you feel like today? Something active, something creative, a game, or something to talk about?”</li>
               <li>Follow the child’s interests and pace.</li>
               <li>Join in rather than interviewing.</li>
               <li>Allow the child to pass on any question.</li>
@@ -698,6 +754,50 @@
             </div>
           </div>
         </div>
+
+        <!-- Recommended Mentor & School Resource Kits -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3">
+          <div class="font-extrabold text-coach-navy flex items-center gap-1.5">
+            <i class="fa-solid fa-toolbox text-coach-teal"></i> Recommended Gear &amp; Resource Kits
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Individual Mentor Kit -->
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-coach-teal">
+                Individual Mentor Kit
+              </div>
+              <p class="text-[11px] text-slate-500">Activity sheets &amp; cards, plus compact items for your bag:</p>
+              <div class="space-y-1.5 text-[11px] text-slate-700">
+                <div>
+                  <strong class="text-coach-navy">Games:</strong> UNO, standard playing cards
+                </div>
+                <div>
+                  <strong class="text-coach-navy">Creative:</strong> A4 paper, coloured pencils, sticky notes
+                </div>
+                <div>
+                  <strong class="text-coach-navy">Challenges:</strong> Stacking cups, 3 dice, 2 soft balls, 3 beanbags, masking tape
+                </div>
+              </div>
+            </div>
+
+            <!-- Shared School Resource Tub -->
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-coach-navy">
+                Shared School Resource Tub
+              </div>
+              <p class="text-[11px] text-slate-500">Larger items to access through Coordinator:</p>
+              <ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-700">
+                <li>Jenga &amp; Connect 4</li>
+                <li>LEGO &amp; construction materials</li>
+                <li>Balls and beanbags</li>
+                <li>Puzzles &amp; additional board games</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        
       </div>
 
       <div class="bg-slate-50 border-t border-slate-200 p-3.5 flex justify-end">
@@ -725,9 +825,9 @@
 
       <div class="p-5 space-y-4 text-xs">
         <div class="bg-[#EBF5FC] border border-[#B6DAF5] rounded-xl p-3 text-[#0E3A5D] space-y-1">
-          <div id="modal-sync-headline" class="font-extrabold">Offline / Core Pool (24 Activities)</div>
+          <div id="modal-sync-headline" class="font-extrabold">Offline / Core Activities)</div>
           <p class="text-[11px] text-[#1D5F94]">
-            Merges rows marked <code>Status = Approved</code> from your published Google Sheet CSV alongside the 24 core toolkit activities.
+            Merges rows marked <code>Status = Approved</code> from your published resources alongside the core toolkit activities.
           </p>
         </div>
 

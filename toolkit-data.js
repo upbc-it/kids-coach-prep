@@ -1,6 +1,6 @@
 // ==========================================
 // EMBEDDED TOOLKIT DATA & CONFIGURATION
-// Source: 500-KidsMentorActivityToolkit-REF-001-RA (Ages 7-11)
+// Source: 500-KidsMentorActivityToolkit-REF-001-RA + Collection 2 (Ages 7-11)
 // ==========================================
 
 // Official Kids COACH Microsoft Forms Endpoint & Parameter IDs
@@ -96,8 +96,7 @@ const COORDINATOR_ALERTS = [
 ];
 
 // ==========================================
-// COMPLETE 24 TOOLKIT ACTIVITIES
-// Extracted from 500-KidsMentorActivityToolkit-REF-001-RA
+// COMPLETE 48 TOOLKIT ACTIVITIES (Collection 1: 1-24 | Collection 2: 25-48)
 // ==========================================
 const CORE_TOOLKIT_ACTIVITIES = [
   {
@@ -603,11 +602,540 @@ const CORE_TOOLKIT_ACTIVITIES = [
     },
     mentorTip: "This is not a prescribed calming plan. Help the child experiment and notice what works. Follow normal school and program procedures if support beyond mentoring is needed.",
     source: "toolkit"
+  },
+
+  // ==========================================
+  // COLLECTION 2: ACTIVITIES 25–48
+  // ==========================================
+  {
+    id: "tk_25",
+    title: "Mystery Object Stories",
+    theme: "Connect",
+    slot: "Connect",
+    duration: "10–15 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["Flat", "Ready", "All"],
+    gear: "No Gear",
+    mentorStrengths: ["Stories & Drama"],
+    menteeInterests: ["Still Exploring", "Stories & Music"],
+    challenge: "What's hiding in the mystery bag? Pick an object and invent an amazing story about it!",
+    instructions: "1. Close your eyes and pick an everyday object from a mystery bag. 2. Look at it carefully and invent a story about where it came from. 3. Your mentor adds something unexpected to the story. 4. Keep taking turns until you reach a funny or surprising ending. Level up: tell it as a mystery, comedy, space adventure, or superhero story.",
+    prompts: {
+      easy: "What was the funniest part of your story?",
+      connect: "Do you have an object that's special to you?",
+      grow: "What helped you think of new ideas?"
+    },
+    mentorTip: "Choose safe, familiar objects. Encourage imagination rather than correcting details. Let the child decide whether to share anything personal.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_26",
+    title: "Guess My Top Three",
+    theme: "Connect",
+    slot: "Connect",
+    duration: "10–15 min",
+    stage: ["Weeks 1-3", "All"],
+    energy: ["Flat", "Ready", "All"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Stories & Drama", "Board & Card Games"],
+    menteeInterests: ["Still Exploring", "Animals & Nature", "Gaming & Tech"],
+    challenge: "Can you guess your mentor's favourite things? Can your mentor guess yours?",
+    instructions: "1. Choose a category (favourite foods, animals, games, places, activities, or things you'd love to try). 2. Secretly write or draw your top three. 3. Your mentor guesses what you chose, then reveal your answers. 4. Swap roles! Bonus: try guessing the exact order.",
+    prompts: {
+      easy: "Which answer surprised you?",
+      connect: "What did you discover about each other?",
+      grow: "What's something new you'd like to try together?"
+    },
+    mentorTip: "Make your own guesses and share your preferences. The goal is mutual discovery, not testing how well you know the child.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_27",
+    title: "The Silly Interview",
+    theme: "Connect",
+    slot: "Connect",
+    duration: "10–20 min",
+    stage: ["Weeks 1-3", "All"],
+    energy: ["Ready", "High", "All"],
+    gear: "No Gear",
+    mentorStrengths: ["Stories & Drama"],
+    menteeInterests: ["Stories & Music", "Still Exploring"],
+    challenge: "You're a famous interviewer! Your mission is to ask the world's most ridiculous questions.",
+    instructions: "1. Pretend you're hosting a TV show and invent a name for your show. 2. Interview your mentor with funny questions (e.g. 'If you were a vegetable, what would you be?', 'What animal would make the worst teacher?', 'If your shoes could talk, what would they say?'). 3. Invent your own questions, then swap roles.",
+    prompts: {
+      easy: "Which answer made you laugh?",
+      connect: "What's something surprising about you?",
+      grow: "What makes someone a good listener?"
+    },
+    mentorTip: "Be playful and willing to look silly. Keep questions light. Children may skip any question.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_28",
+    title: "Our Amazing Adventure",
+    theme: "Connect",
+    slot: "Connect",
+    duration: "15–20 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["Flat", "Ready", "All"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making", "Stories & Drama"],
+    menteeInterests: ["Art & Building", "Animals & Nature", "Stories & Music"],
+    challenge: "You and your mentor are going on an imaginary adventure! Where will you go?",
+    instructions: "1. Choose somewhere amazing to visit (another planet, secret island, bottom of the ocean, dinosaur jungle, cloud castle, or somewhere you invent). 2. Decide how you'll travel there and pack five unusual things. 3. Imagine three surprises along the way and draw a map of your adventure.",
+    prompts: {
+      easy: "What would be the funniest thing to pack?",
+      connect: "Where would you love to visit one day?",
+      grow: "How would we solve a problem during our adventure?"
+    },
+    mentorTip: "Build the adventure together. Follow the child's imagination rather than making the story realistic.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_29",
+    title: "Secret Mission Challenge",
+    theme: "Play",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["High", "Flat", "All"],
+    gear: "STEM & Lego",
+    mentorStrengths: ["STEM & Lego", "Sport & Active"],
+    menteeInterests: ["Art & Building", "Gaming & Tech", "Sport & Movement"],
+    challenge: "You've been given a secret mission! Can you complete it?",
+    instructions: "1. Pick a mission: move a paper ball across the table without touching it, build a bridge using six pieces of paper, move a beanbag without hands, balance five objects in an unusual way, or invent your own mission. 2. Gather simple materials, test your plan, and tweak it if it doesn't work yet.",
+    prompts: {
+      easy: "Which mission was the most fun?",
+      connect: "What was the trickiest part?",
+      grow: "What helped you find another solution?"
+    },
+    mentorTip: "Encourage experimentation. Use only safe, school-approved materials and allow children to modify missions.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_30",
+    title: "The Floor Is Lava!",
+    theme: "Play",
+    slot: "Core",
+    duration: "10–20 min",
+    stage: ["Weeks 1-3", "All"],
+    energy: ["High", "All"],
+    gear: "Ball / Outdoor",
+    mentorStrengths: ["Sport & Active"],
+    menteeInterests: ["Sport & Movement", "Gaming & Tech"],
+    challenge: "The floor has turned into lava! Can you reach the other side safely?",
+    instructions: "1. Place safe paper markers or approved floor spots between a start and finish line. 2. Plan your route and move between spots without touching the floor. 3. Level up by using fewer spots, taking a new route, or helping your mentor across. Alternative: create a tabletop lava challenge with counters and paper squares.",
+    prompts: {
+      easy: "Which part was hardest?",
+      connect: "What was your plan?",
+      grow: "What did you change when your first idea didn't work?"
+    },
+    mentorTip: "Use only approved floor space. No jumping between furniture, climbing or unsafe balancing. Offer a seated or tabletop version.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_31",
+    title: "One-Minute Olympics",
+    theme: "Play",
+    slot: "Core",
+    duration: "15–25 min",
+    stage: ["All"],
+    energy: ["High", "Ready", "All"],
+    gear: "Ball / Outdoor",
+    mentorStrengths: ["Sport & Active", "Board & Card Games"],
+    menteeInterests: ["Sport & Movement", "Gaming & Tech"],
+    challenge: "Welcome to the One-Minute Olympics! Can you invent and complete some amazing events?",
+    instructions: "1. Choose three events (paper-ball target toss, cup-stacking, pencil-balancing, paper aeroplane folding, longest paper chain, or your own event). 2. Decide the rules and set a timer for one minute. 3. Take turns trying each event, then invent funny awards like Most Creative Attempt or Best Teamwork.",
+    prompts: {
+      easy: "Which event should become a real Olympic sport?",
+      connect: "What makes a competition fun?",
+      grow: "How can we encourage someone who doesn't win?"
+    },
+    mentorTip: "Make participation and enjoyment more important than winning. Avoid comparing the child's performance with others.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_32",
+    title: "Back-to-Back Builders",
+    theme: "Play",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+", "All"],
+    energy: ["Flat", "Ready"],
+    gear: "STEM & Lego",
+    mentorStrengths: ["STEM & Lego"],
+    menteeInterests: ["Art & Building", "Gaming & Tech"],
+    challenge: "Can you build something without seeing the instructions?",
+    instructions: "1. Sit back-to-back with matching LEGO pieces or blocks. 2. One person builds a small model and describes how to build it step by step without showing it. 3. The other person tries to copy it from the instructions alone. 4. Compare your models and swap roles.",
+    prompts: {
+      easy: "How close were your models?",
+      connect: "Which instructions helped most?",
+      grow: "What makes someone a good listener?"
+    },
+    mentorTip: "Use simple models first. Encourage clear communication and patient listening. Celebrate misunderstandings as opportunities to improve.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_33",
+    title: "Invent Something Ridiculous",
+    theme: "Create & Discover",
+    slot: "Core",
+    duration: "20–30 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["Flat", "Ready", "All"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making", "STEM & Lego"],
+    menteeInterests: ["Art & Building", "Gaming & Tech"],
+    challenge: "Invent something nobody knew they needed! The stranger, the better.",
+    instructions: "1. Think of a silly everyday problem (e.g. shoes that make breakfast, a backpack that finds lost homework, or a dog-bark translator). 2. Invent and draw a machine to solve it. 3. Give your invention a name and explain its funniest feature and how it works.",
+    prompts: {
+      easy: "What's the silliest part of your invention?",
+      connect: "What everyday problem would you love to solve?",
+      grow: "How could you improve your invention?"
+    },
+    mentorTip: "Encourage imagination rather than judging whether the invention is possible. Let the child explain their ideas.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_34",
+    title: "The Curiosity Challenge",
+    theme: "Create & Discover",
+    slot: "Core",
+    duration: "15–25 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["Ready", "Flat"],
+    gear: "Art & Paper",
+    mentorStrengths: ["STEM & Lego", "Stories & Drama"],
+    menteeInterests: ["Animals & Nature", "Gaming & Tech", "Still Exploring"],
+    challenge: "How many interesting questions can you invent?",
+    instructions: "1. Think of a topic you're curious about and write or draw as many 'Why does...?', 'What would happen if...?', or 'I wonder whether...?' questions as possible. 2. Choose your top three favourites. 3. Pick one question together and brainstorm how you could investigate or find an answer.",
+    prompts: {
+      easy: "Which question is the strangest?",
+      connect: "What have you always wondered about?",
+      grow: "What could you do when you don't know an answer?"
+    },
+    mentorTip: "Curiosity matters more than knowing the answer. It's fine to say, “I don't know. How could we find out?”",
+    source: "toolkit"
+  },
+  {
+    id: "tk_35",
+    title: "Create a Comic Hero",
+    theme: "Create & Discover",
+    slot: "Core",
+    duration: "20–30 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["Flat", "Ready"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making", "Stories & Drama"],
+    menteeInterests: ["Art & Building", "Stories & Music", "Gaming & Tech"],
+    challenge: "Create a superhero nobody has ever seen before!",
+    instructions: "1. Invent your hero's name, special ability, and something they find tricky. 2. Create a big problem they must solve and decide who helps them. 3. Draw a four-box comic strip: The Beginning, The Problem, The Challenge, and The Ending.",
+    prompts: {
+      easy: "What's your hero's funniest power?",
+      connect: "What makes someone a hero?",
+      grow: "Can someone be brave and scared at the same time?"
+    },
+    mentorTip: "Keep the story fictional. Don't turn the hero's problems into questions about the child's personal experiences.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_36",
+    title: "My Adventure Passport",
+    theme: "Create & Discover",
+    slot: "Core",
+    duration: "20–30 min",
+    stage: ["Weeks 1-3", "Weeks 4-7"],
+    energy: ["Flat", "Ready"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making"],
+    menteeInterests: ["Art & Building", "Still Exploring"],
+    challenge: "Create a passport for amazing things you'd love to try!",
+    instructions: "1. Fold paper into a small booklet and design your passport cover. 2. Choose adventures you'd like to try (learn a new skill, make something, teach someone, solve a tricky problem) and give each its own page. 3. Add a stamp, drawing, or sticker whenever you try one across sessions.",
+    prompts: {
+      easy: "Which adventure sounds most exciting?",
+      connect: "What's something you've always wanted to try?",
+      grow: "What's one small step you could take?"
+    },
+    mentorTip: "Celebrate trying, not just succeeding. The passport can be revisited across mentoring sessions. Follow school procedures for storing or taking home personal work.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_37",
+    title: "Join the Game",
+    theme: "School & Friends",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Ready"],
+    gear: "Cards & Games",
+    mentorStrengths: ["Stories & Drama", "Board & Card Games"],
+    menteeInterests: ["Sport & Movement", "Still Exploring"],
+    challenge: "Imagine some children are playing a game. How could someone join in?",
+    instructions: "1. Choose an imaginary playground game and imagine someone wants to join. 2. Think of three friendly ways they could ask (e.g. 'Can I join the next round?', 'Do you need another player?'). 3. Practise one together and brainstorm backup options if the answer is no.",
+    prompts: {
+      easy: "Which game would you choose?",
+      connect: "What makes it easier to join a group?",
+      grow: "What could someone do if their first idea doesn't work?"
+    },
+    mentorTip: "Practise with fictional situations. Don't suggest that repeated exclusion is the child's fault or that they must keep approaching an unwelcoming group.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_38",
+    title: "The Fairness Detective",
+    theme: "School & Friends",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Ready"],
+    gear: "Cards & Games",
+    mentorStrengths: ["Board & Card Games"],
+    menteeInterests: ["Gaming & Tech", "Still Exploring"],
+    challenge: "You're a fairness detective! Can you find a fair solution?",
+    instructions: "1. Pick a fictional case (two people want the same toy, someone waited longer for a turn, one person needs extra help, players have different abilities, or two friends disagree about rules). 2. Consider what each person wants, invent two solutions, and explain which seems fairest.",
+    prompts: {
+      easy: "Which case was easiest?",
+      connect: "Does fair always mean everyone gets exactly the same thing?",
+      grow: "How can people disagree respectfully?"
+    },
+    mentorTip: "Encourage perspective-taking. Fairness sometimes means different people need different kinds of support.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_39",
+    title: "Friendship Superpowers",
+    theme: "School & Friends",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Ready", "Flat"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making", "Stories & Drama"],
+    menteeInterests: ["Art & Building", "Stories & Music"],
+    challenge: "Create a team of friendship superheroes!",
+    instructions: "1. Choose three friendship powers (Listening, Encouraging, Including others, Being honest, Forgiving, Respecting boundaries, Asking for help). 2. Invent a superhero and name for each power. 3. Create an imaginary friendship problem and decide which heroes could team up to help.",
+    prompts: {
+      easy: "Which superhero has the funniest name?",
+      connect: "Which friendship power is most useful?",
+      grow: "How could someone use that power at school?"
+    },
+    mentorTip: "Focus on positive friendship skills. Reinforce that respecting boundaries and getting adult help can be just as important as kindness or forgiveness.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_40",
+    title: "The Words We Choose",
+    theme: "School & Friends",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Ready"],
+    gear: "Cards & Games",
+    mentorStrengths: ["Stories & Drama"],
+    menteeInterests: ["Stories & Music", "Still Exploring"],
+    challenge: "Can you say something in a way that's clear AND respectful?",
+    instructions: "1. Pick an unhelpful phrase ('That's stupid!', 'You're doing it wrong!', 'Go away!', 'It's not fair!'). 2. Think about how those words might affect others. 3. Invent a clearer, more respectful way to say the same message and practise saying it together.",
+    prompts: {
+      easy: "Which phrase was hardest to change?",
+      connect: "Can people disagree without being unkind?",
+      grow: "How can you speak up when something isn't OK?"
+    },
+    mentorTip: "Assertive communication is valuable, but children are not responsible for managing threatening or unsafe behaviour through polite words. Encourage seeking adult help when needed.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_41",
+    title: "The Worry Backpack",
+    theme: "Feelings & Challenges",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Flat", "Ready"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making"],
+    menteeInterests: ["Art & Building", "Still Exploring"],
+    challenge: "Imagine someone carrying a backpack full of worries. What might be inside?",
+    instructions: "1. Draw a large backpack for an imaginary character. 2. Write or draw fictional worries inside (a difficult test, making a mistake, trying something new, speaking in front of others). 3. Around the outside, add ideas that could make the backpack feel lighter.",
+    prompts: {
+      easy: "What would you put in a backpack for a fun adventure?",
+      connect: "What could help the imaginary character?",
+      grow: "Who could the character ask for help?"
+    },
+    mentorTip: "Keep the activity about a fictional character unless the child chooses otherwise. Don't ask children to list their personal worries.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_42",
+    title: "The Courage Ladder",
+    theme: "Feelings & Challenges",
+    slot: "Core",
+    duration: "20–25 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Ready", "Flat"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making", "STEM & Lego"],
+    menteeInterests: ["Art & Building", "Sport & Movement"],
+    challenge: "Help an imaginary character do something brave!",
+    instructions: "1. Invent a character and pick a challenge they want to try (learning to swim, joining a new club, speaking to a group, learning a tricky skill). 2. Draw a five-step ladder with the big goal at Step 5 and an easy first step at Step 1. 3. Fill in Steps 2–4 and name who could help.",
+    prompts: {
+      easy: "Which challenge did you choose?",
+      connect: "Does being brave mean never feeling scared?",
+      grow: "Why might small steps make a challenge easier?"
+    },
+    mentorTip: "Use imaginary situations. Don't pressure children to confront real fears or take risks. Emphasise choice, preparation and appropriate support.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_43",
+    title: "Mistake Museum",
+    theme: "Feelings & Challenges",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "Weeks 8+", "All"],
+    energy: ["Flat", "Ready", "All"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making", "Stories & Drama"],
+    menteeInterests: ["Art & Building", "Gaming & Tech"],
+    challenge: "Welcome to the world's strangest museum! Every exhibit is a mistake.",
+    instructions: "1. Invent a funny fictional mistake (a cake that turned into a pancake, a bicycle with square wheels, a robot that walks backwards). 2. Draw it as a museum exhibit with a ridiculous name. 3. Write an exhibit label explaining what went wrong, what someone could learn, and what to try next.",
+    prompts: {
+      easy: "Which mistake is the funniest?",
+      connect: "Can mistakes sometimes be useful?",
+      grow: "What makes it easier to try again?"
+    },
+    mentorTip: "Keep mistakes funny and fictional. Avoid asking children to reveal embarrassing experiences. Model that learning often involves experimenting and trying again.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_44",
+    title: "Choice Detective",
+    theme: "Feelings & Challenges",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Ready"],
+    gear: "Cards & Games",
+    mentorStrengths: ["Board & Card Games"],
+    menteeInterests: ["Gaming & Tech", "Still Exploring"],
+    challenge: "A character has a tricky choice to make. Can you help them think it through?",
+    instructions: "1. Pick a fictional case (afraid to tell the truth after a mistake, friends pressuring someone, wanting to join a new activity, two friends disagreeing). 2. Brainstorm two or three choices and what might happen next. 3. Decide which choice is safest and most helpful, and who could help.",
+    prompts: {
+      easy: "Which case was most interesting?",
+      connect: "Why are some choices difficult?",
+      grow: "Can two different choices both be reasonable?"
+    },
+    mentorTip: "Help the child explore consequences rather than supplying every answer. Reinforce that unsafe situations require appropriate adult help.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_45",
+    title: "Sound Detective",
+    theme: "Calm & Reset",
+    slot: "Wrap-Up",
+    duration: "5–10 min",
+    stage: ["All"],
+    energy: ["High", "Flat", "All"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Music & Rhythm"],
+    menteeInterests: ["Animals & Nature", "Still Exploring"],
+    challenge: "How many sounds can you discover?",
+    instructions: "1. Sit somewhere comfortable and listen quietly for one minute (eyes open is fine). 2. Draw yourself in the middle of a page and map the sounds you noticed around you. 3. Compare discoveries with your mentor, then try again to spot the quietest or furthest sound.",
+    prompts: {
+      easy: "What was the strangest sound?",
+      connect: "Was listening quietly easy or tricky?",
+      grow: "When might stopping to notice things be helpful?"
+    },
+    mentorTip: "Keep the activity short and comfortable. Children can listen with eyes open. Don't insist on silence if it causes discomfort.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_46",
+    title: "Slow-Motion Challenge",
+    theme: "Calm & Reset",
+    slot: "Wrap-Up",
+    duration: "5–10 min",
+    stage: ["All"],
+    energy: ["High", "All"],
+    gear: "No Gear",
+    mentorStrengths: ["Sport & Active", "Stories & Drama"],
+    menteeInterests: ["Sport & Movement", "Still Exploring"],
+    challenge: "Can you move in SUPER SLOW MOTION?",
+    instructions: "1. Choose a simple movement (walking, moving your arms, pretending to throw a ball, picking up a pencil, or making a funny face). 2. Do it as slowly as possible and notice which muscles you're using. 3. Try moving normally again, then swap turns with your mentor.",
+    prompts: {
+      easy: "Which movement was funniest?",
+      connect: "Which movement was hardest to slow down?",
+      grow: "When might slowing down help you focus?"
+    },
+    mentorTip: "Offer seated alternatives and allow children to choose comfortable movements. This is a playful attention activity, not a requirement to become calm.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_47",
+    title: "Pattern Power",
+    theme: "Calm & Reset",
+    slot: "Wrap-Up",
+    duration: "10–20 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "All"],
+    energy: ["Flat", "Ready", "All"],
+    gear: "STEM & Lego",
+    mentorStrengths: ["STEM & Lego", "Art & Making"],
+    menteeInterests: ["Art & Building", "Gaming & Tech"],
+    challenge: "Can you create a pattern that keeps going?",
+    instructions: "1. Choose pencils, blocks, or counters and make a simple repeating pattern (shapes, colours, lines, or numbers). 2. Ask your mentor to continue it. 3. Make a harder pattern and swap roles. Super challenge: create a pattern your mentor finds tricky to solve!",
+    prompts: {
+      easy: "Which pattern looks the most interesting?",
+      connect: "What helped you spot the pattern?",
+      grow: "Did repeating something help you focus?"
+    },
+    mentorTip: "Let the child choose the difficulty. The purpose is enjoyable, focused attention rather than completing a maths task.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_48",
+    title: "My Reset Menu",
+    theme: "Calm & Reset",
+    slot: "Core",
+    duration: "15–20 min",
+    stage: ["Weeks 4-7", "Weeks 8+"],
+    energy: ["Flat", "Ready"],
+    gear: "Art & Paper",
+    mentorStrengths: ["Art & Making"],
+    menteeInterests: ["Art & Building", "Still Exploring"],
+    challenge: "Create your own menu of things you enjoy doing when you need a break!",
+    instructions: "1. Sort break ideas by how long they take: Quick Bites (~1 min: stretching, slow breathing, water, window look), Main Courses (5–10 min: drawing, walking, puzzle, reading, quiet game), and Special Treats (longer: playing outside, talking, making something). 2. Add your favourites, decorate your menu, and pick one to try.",
+    prompts: {
+      easy: "What would you choose from your menu today?",
+      connect: "Which activities help you feel settled?",
+      grow: "What could you do when you need a break but don't have much time?"
+    },
+    mentorTip: "Let the child decide what works for them. Don't assume that quiet activities are always better than movement. Encourage safe, practical choices.",
+    source: "toolkit"
+  },
+  {
+    id: "tk_49",
+    title: "Funny & Random",
+    theme: "Connect",
+    slot: "Connect",
+    duration: "5–15 min",
+    stage: ["Weeks 1-3", "Weeks 4-7", "Weeks 8+", "All"],
+    energy: ["Flat", "Ready", "High", "All"],
+    gear: "Cards & Games",
+    mentorStrengths: ["Board & Card Games", "Stories & Drama"],
+    menteeInterests: ["Still Exploring", "Stories & Music", "Gaming & Tech"],
+    challenge: "Pick a card. Answer the ridiculous question. Try not to laugh!",
+    instructions: "1. Choose a question card (or pick without looking for Surprise Me!). 2. Read the question and give your answer—explain your choice if you want, or pass and pick another. 3. Let your mentor answer too. Bonus rules: Double Trouble (both answer), Change It (make the question even sillier), or Surprise Me!",
+    prompts: {
+      easy: "Which question was the most ridiculous?",
+      connect: "Did we have similar answers or completely different ones?",
+      grow: "Can you invent an even sillier question for next time?"
+    },
+    mentorTip: "The purpose is laughter and connection. Don't turn every funny answer into a serious conversation. Sometimes the best mentoring moment is simply laughing together.",
+    source: "toolkit"
   }
 ];
 
 // ==========================================
-// TRICKY SITUATIONS DECK (Pages 26-27)
+// TRICKY SITUATIONS DECK (Collection 1: 1-12 | Collection 2: 13-22)
 // ==========================================
 const TRICKY_SITUATIONS = [
   { id: 1, text: "Someone changes the rules because they are losing." },
@@ -621,11 +1149,21 @@ const TRICKY_SITUATIONS = [
   { id: 9, text: "You see a child sitting alone." },
   { id: 10, text: "You ask someone to stop, but the behaviour continues." },
   { id: 11, text: "You are worried you will get into trouble for telling the truth." },
-  { id: 12, text: "You are stuck on schoolwork and feel embarrassed about asking for help." }
+  { id: 12, text: "You are stuck on schoolwork and feel embarrassed about asking for help." },
+  { id: 13, text: "You're playing a game and someone keeps changing the rules. What could you do?" },
+  { id: 14, text: "Two friends invite you to different activities at the same time. How could you decide?" },
+  { id: 15, text: "Someone tells a joke about another child. Everyone laughs, but that child doesn't. What could you do?" },
+  { id: 16, text: "You're working in a group, but one person wants to make every decision. What could you try?" },
+  { id: 17, text: "You accidentally break something that belongs to someone else. What could you do next?" },
+  { id: 18, text: "Your friend wants you to keep a secret that might mean someone gets hurt. What should you do?" },
+  { id: 19, text: "Someone new joins your class and doesn't know anyone. How could you help them feel welcome?" },
+  { id: 20, text: "You try something new and other children seem much better at it. What could help you keep going?" },
+  { id: 21, text: "A friend wants you to join in something you know is against the rules. What choices do you have?" },
+  { id: 22, text: "You've asked someone to stop doing something that bothers you, but they keep doing it. What could you do next?" }
 ];
 
 // ==========================================
-// DISCOVER ME PROMPT CARDS (Pages 27-28)
+// DISCOVER ME PROMPT CARDS (Collection 1: dm_1-dm_16 | Collection 2: dm_17-dm_26)
 // ==========================================
 const DISCOVER_ME_CARDS = [
   { id: "dm_1", category: "Light", text: "Something I could talk about for ages..." },
@@ -643,5 +1181,84 @@ const DISCOVER_ME_CARDS = [
   { id: "dm_13", category: "Grow", text: "Something I want to get better at..." },
   { id: "dm_14", category: "Grow", text: "Something that feels hard right now..." },
   { id: "dm_15", category: "Grow", text: "One tiny step I could try..." },
-  { id: "dm_16", category: "Grow", text: "Someone who could help me..." }
+  { id: "dm_16", category: "Grow", text: "Someone who could help me..." },
+  { id: "dm_17", category: "Light", text: "What's something you could talk about for an entire hour?" },
+  { id: "dm_18", category: "Light", text: "What's something that always makes you smile?" },
+  { id: "dm_19", category: "Light", text: "If you could become an expert at any game or hobby, what would you choose?" },
+  { id: "dm_20", category: "Discover", text: "What's something you're good at that people might not know about?" },
+  { id: "dm_21", category: "Discover", text: "What's something you've learned that was difficult at first?" },
+  { id: "dm_22", category: "Discover", text: "What is something you really enjoy doing with other people?" },
+  { id: "dm_23", category: "Dream", text: "If you could invent something to make the world better, what would it be?" },
+  { id: "dm_24", category: "Dream", text: "What's an adventure you'd love to have one day?" },
+  { id: "dm_25", category: "Grow", text: "What's something you'd like to be brave enough to try?" },
+  { id: "dm_26", category: "Grow", text: "What's something you'd love to learn how to do?" }
+];
+
+// ==========================================
+// FUNNY & RANDOM CARD DECK (56 Cards across 4 Categories)
+// ==========================================
+const FUNNY_RANDOM_CARDS = [
+  // Category 1: Totally Ridiculous (20 cards)
+  { id: "fr_01", category: "Totally Ridiculous", text: "If you could talk to one type of insect, which would you choose and what would you ask?" },
+  { id: "fr_02", category: "Totally Ridiculous", text: "If you had a clone, what silly competition would you challenge them to?" },
+  { id: "fr_03", category: "Totally Ridiculous", text: "If music played whenever you entered a room, what song would be funniest?" },
+  { id: "fr_04", category: "Totally Ridiculous", text: "If you had to hide a giraffe for a day, where would you put it?" },
+  { id: "fr_05", category: "Totally Ridiculous", text: "If your bedroom became a spaceship, what three things would you take?" },
+  { id: "fr_06", category: "Totally Ridiculous", text: "If you entered a talent show tomorrow, what ridiculous talent would you perform?" },
+  { id: "fr_07", category: "Totally Ridiculous", text: "If you had to wear one costume every day, which would you choose?" },
+  { id: "fr_08", category: "Totally Ridiculous", text: "If your shoes could talk, what would they complain about?" },
+  { id: "fr_09", category: "Totally Ridiculous", text: "If you could replace the school bell with any sound, what would you choose?" },
+  { id: "fr_10", category: "Totally Ridiculous", text: "If you woke up tomorrow and your bed could fly, where would you go first?" },
+  { id: "fr_11", category: "Totally Ridiculous", text: "If you had a pet cloud, what would you name it?" },
+  { id: "fr_12", category: "Totally Ridiculous", text: "If you could make one vegetable illegal for a day, which would you choose?" },
+  { id: "fr_13", category: "Totally Ridiculous", text: "If your shadow suddenly started doing its own thing, what would it do?" },
+  { id: "fr_14", category: "Totally Ridiculous", text: "If you could turn any boring job into an Olympic sport, what would it be?" },
+  { id: "fr_15", category: "Totally Ridiculous", text: "If your teacher turned into an animal for one day, which animal would be funniest?" },
+  { id: "fr_16", category: "Totally Ridiculous", text: "If you could invent a new flavour of ice cream, what would it taste like?" },
+  { id: "fr_17", category: "Totally Ridiculous", text: "If your backpack had a secret superpower, what would it be?" },
+  { id: "fr_18", category: "Totally Ridiculous", text: "If your belly button was a button, what silly thing would happen when you pressed it?" },
+  { id: "fr_19", category: "Totally Ridiculous", text: "If you could take your ears off for a day, where would you leave them?" },
+  { id: "fr_20", category: "Totally Ridiculous", text: "If your nose could smell trouble before it happened, what would trouble smell like?" },
+
+  // Category 2: Animal Madness (11 cards)
+  { id: "fr_21", category: "Animal Madness", text: "If animals could talk, which animal would be the rudest?" },
+  { id: "fr_22", category: "Animal Madness", text: "Would you rather have a hamster the size of a rhino or a rhino the size of a hamster?" },
+  { id: "fr_23", category: "Animal Madness", text: "Would you rather be chased by one giant duck or 100 tiny horses?" },
+  { id: "fr_24", category: "Animal Madness", text: "Would you rather have a pet T-Rex the size of a dog or a dog the size of a T-Rex?" },
+  { id: "fr_25", category: "Animal Madness", text: "Would you rather race a super-slow cheetah or a super-fast snail?" },
+  { id: "fr_26", category: "Animal Madness", text: "Would you rather have seagulls follow you everywhere asking for chips or pigeons trying to build nests in your hair?" },
+  { id: "fr_27", category: "Animal Madness", text: "Would you rather jump as high as a kangaroo or climb as well as a monkey?" },
+  { id: "fr_28", category: "Animal Madness", text: "Would you rather ride a giant crab to school or be carried by 500 pigeons?" },
+  { id: "fr_29", category: "Animal Madness", text: "Would you rather have one giant friendly spider in your bedroom or 100 tiny spiders hiding in your house?" },
+  { id: "fr_30", category: "Animal Madness", text: "Would you rather understand squirrels who gossip about you or dogs who only shout \"FOOD!\"?" },
+  { id: "fr_31", category: "Animal Madness", text: "Would you rather have a kangaroo tail or tiny penguin wings?" },
+
+  // Category 3: Weird & Wonderful (17 cards)
+  { id: "fr_32", category: "Weird & Wonderful", text: "If you had a third arm, where would you put it and what would you use it for?" },
+  { id: "fr_33", category: "Weird & Wonderful", text: "If one hand had to become a kitchen tool, which tool would you choose?" },
+  { id: "fr_34", category: "Weird & Wonderful", text: "If your hair grew as food, what food would you choose?" },
+  { id: "fr_35", category: "Weird & Wonderful", text: "If you had a tail that could pick things up, what would you use it for?" },
+  { id: "fr_36", category: "Weird & Wonderful", text: "If your knees could talk, what would they complain about?" },
+  { id: "fr_37", category: "Weird & Wonderful", text: "If your ears and nose swapped places, what would be the funniest problem?" },
+  { id: "fr_38", category: "Weird & Wonderful", text: "If you sneezed bubbles, what colour would they be?" },
+  { id: "fr_39", category: "Weird & Wonderful", text: "Would you rather have hands for feet or feet for hands?" },
+  { id: "fr_40", category: "Weird & Wonderful", text: "Would you rather sneeze confetti or hiccup bubbles?" },
+  { id: "fr_41", category: "Weird & Wonderful", text: "Would you rather have spaghetti hair that grows back every night or a nose that honks when you sneeze?" },
+  { id: "fr_42", category: "Weird & Wonderful", text: "Would you rather only be able to whisper or only be able to sing?" },
+  { id: "fr_43", category: "Weird & Wonderful", text: "Would you rather have fingers as long as pencils or toes as long as bananas?" },
+  { id: "fr_44", category: "Weird & Wonderful", text: "Would you rather taste everything you touch or smell everything through your belly button?" },
+  { id: "fr_45", category: "Weird & Wonderful", text: "Would you rather never need sleep or be able to fall asleep instantly whenever you wanted?" },
+  { id: "fr_46", category: "Weird & Wonderful", text: "Would you rather eat a raw onion every morning or drink warm pickle juice before bed?" },
+  { id: "fr_47", category: "Weird & Wonderful", text: "Would you rather always have wet socks or always have a tiny pebble in your shoe?" },
+  { id: "fr_48", category: "Weird & Wonderful", text: "Would you rather sneeze whenever you tell a fib or hiccup whenever someone says your name?" },
+
+  // Category 4: Would You Rather? (8 cards)
+  { id: "fr_49", category: "Would You Rather?", text: "Would you rather wear a suit of armour to school or wear a superhero costume to the supermarket?" },
+  { id: "fr_50", category: "Would You Rather?", text: "Would you rather have a talking backpack that tells jokes or shoes that sing whenever you walk?" },
+  { id: "fr_51", category: "Would You Rather?", text: "Would you rather live in a house where every floor is a trampoline or every hallway is a slide?" },
+  { id: "fr_52", category: "Would You Rather?", text: "Would you rather have theme music whenever you enter a room or a laugh track whenever you make a mistake?" },
+  { id: "fr_53", category: "Would You Rather?", text: "Would you rather travel everywhere on a pogo stick or in a giant hamster ball?" },
+  { id: "fr_54", category: "Would You Rather?", text: "Would you rather have a clone who copies everything you do or an invisible friend who keeps stealing your snacks?" },
+  { id: "fr_55", category: "Would You Rather?", text: "Would you rather have every traffic light turn red when you arrive or every queue you join suddenly stop moving?" },
+  { id: "fr_56", category: "Would You Rather?", text: "Would you rather live in a world where everyone sings instead of talking or everyone dances instead of walking?" }
 ];

@@ -24,6 +24,7 @@ let currentPlan = {
 // Card Deck State
 let currentTrickyIndex = 0;
 let currentDiscoverCategory = 'All';
+let currentFunnyCategory = 'All';
 
 // Persistent Mentor & Mentee Profile
 let mentorProfile = {
@@ -69,7 +70,9 @@ window.onload = function() {
   renderTrickyCardSpotlight();
   renderAllTrickyGrid();
   renderDiscoverCategories();
-  renderDiscoverGrid();
+renderDiscoverGrid();
+renderFunnyCategories();
+renderFunnyGrid();
   renderCheckInControls();
   syncProfileToCheckInInputs();
   updateMsFormHref();
@@ -566,12 +569,12 @@ function updatePoolStatusUI(state) {
 
   if (state === 'connected') {
     statusText.innerText = `Live Sheet Synced (${localCount} local activities)`;
-    if (modalHeadline) modalHeadline.innerText = `Live Sheet Synced (${localCount} local activities + 24 Toolkit Activities)`;
+    if (modalHeadline) modalHeadline.innerText = `Live Sheet Synced (${localCount} local activities + Toolkit Activities)`;
   } else if (state === 'syncing') {
     statusText.innerText = `Syncing Sheet...`;
   } else {
     statusText.innerText = `Offline / Core Pool`;
-    if (modalHeadline) modalHeadline.innerText = `Offline / Core Pool (24 Toolkit Activities)`;
+    if (modalHeadline) modalHeadline.innerText = `Offline / Core Toolkit Activities)`;
   }
 }
 
@@ -761,7 +764,7 @@ function cycleSourceFilter() {
 
   const labelMap = {
     all: 'All Resources',
-    toolkit: 'Core Toolkit (24)',
+    toolkit: 'Core Toolkit',
     local: 'Local Mentor Bank Only'
   };
   const labelText = labelMap[sourceFilterMode];
@@ -955,6 +958,18 @@ function useActivityInPlan(actId) {
   showToast(`Loaded "${act.title}" into ${act.slot} slot!`);
 }
 
+function openActivityFromCard(actId) {
+  const act = getAllActivities().find(a => a.id === actId);
+  if (!act) return;
+  selectedLibraryTheme = 'All';
+  renderLibraryThemes();
+  const searchInput = document.getElementById('library-search-input');
+  if (searchInput) searchInput.value = act.title;
+  renderLibrary();
+  switchTab('library');
+}
+
+
 function renderSessionPlanSlots() {
   const slotMeta = [
     { slot: 'Connect', label: '1. Welcome & Connect', time: '5–10 min', accent: 'border-t-4 border-t-sky-500' },
@@ -1050,9 +1065,6 @@ function renderSessionPlanSlots() {
           <div class="text-[11px] text-slate-600">
             <strong class="text-coach-navy">Mentor Tip:</strong> ${escapeHtml(act.mentorTip)}
           </div>
-          <div class="text-[10px] text-slate-400 italic">
-            Child Choice: The child may choose, change, simplify, pass or stop.
-          </div>
         </div>
       </div>
     `;
@@ -1143,10 +1155,6 @@ function renderLibrary() {
             </div>
           </details>
         </div>
-
-        <div class="text-[10px] text-slate-400 italic">
-          The child may choose, change, simplify, pass or stop.
-        </div>
       </div>
     `;
   }).join('');
@@ -1233,6 +1241,9 @@ function renderDiscoverGrid() {
     ? DISCOVER_ME_CARDS
     : DISCOVER_ME_CARDS.filter(c => c.category === currentDiscoverCategory);
 
+  const countEl = document.getElementById('discover-filtered-count');
+  if (countEl) countEl.innerText = pool.length;
+
   document.getElementById('discover-cards-grid').innerHTML = pool.map(c => `
     <button type="button" onclick="selectDiscoverCard('${c.id}')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-coach-teal bg-slate-50 hover:bg-[#EBF5FC]/40 transition-all flex items-center justify-between gap-2">
       <span class="text-xs font-bold text-slate-800">${escapeHtml(c.text)}</span>
@@ -1240,6 +1251,67 @@ function renderDiscoverGrid() {
     </button>
   `).join('');
 }
+
+function renderFunnyCategories() {
+  const cats = ['All', 'Totally Ridiculous', 'Animal Madness', 'Weird & Wonderful', 'Would You Rather?'];
+  const el = document.getElementById('funny-category-pills');
+  if (!el) return;
+  el.innerHTML = cats.map(cat => {
+    const active = currentFunnyCategory === cat;
+    return `
+      <button type="button" onclick="setFunnyCategory('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+        active
+          ? 'bg-purple-600 text-white border-purple-600'
+          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+      }">
+        ${escapeHtml(cat)}
+      </button>
+    `;
+  }).join('');
+}
+
+function setFunnyCategory(cat) {
+  currentFunnyCategory = cat;
+  renderFunnyCategories();
+  drawRandomFunnyCard();
+  renderFunnyGrid();
+}
+
+function drawRandomFunnyCard() {
+  const pool = currentFunnyCategory === 'All'
+    ? FUNNY_RANDOM_CARDS
+    : FUNNY_RANDOM_CARDS.filter(c => c.category === currentFunnyCategory);
+  if (pool.length === 0) return;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('funny-card-cat').innerText = chosen.category.toUpperCase();
+  document.getElementById('funny-card-text').innerText = `"${chosen.text}"`;
+}
+
+function selectFunnyCard(id) {
+  const found = FUNNY_RANDOM_CARDS.find(c => c.id === id);
+  if (!found) return;
+  document.getElementById('funny-card-cat').innerText = found.category.toUpperCase();
+  document.getElementById('funny-card-text').innerText = `"${found.text}"`;
+}
+
+function renderFunnyGrid() {
+  const pool = currentFunnyCategory === 'All'
+    ? FUNNY_RANDOM_CARDS
+    : FUNNY_RANDOM_CARDS.filter(c => c.category === currentFunnyCategory);
+
+  const countEl = document.getElementById('funny-filtered-count');
+  if (countEl) countEl.innerText = pool.length;
+
+  const grid = document.getElementById('funny-cards-grid');
+  if (!grid) return;
+  grid.innerHTML = pool.map(c => `
+    <button type="button" onclick="selectFunnyCard('${c.id}')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-purple-400 bg-slate-50 hover:bg-purple-50/40 transition-all flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-slate-800">${escapeHtml(c.text)}</span>
+      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white border border-slate-200 text-purple-700 shrink-0">${escapeHtml(c.category)}</span>
+    </button>
+  `).join('');
+}
+
 
 // --- WEEKLY CHECK-IN AUTO-FILL (MICROSOFT FORMS) ---
 function initDateDefault() {
