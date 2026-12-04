@@ -948,6 +948,16 @@ function shuffleAllSlots() {
   showToast("Session plan shuffled!");
 }
 
+function useActivityInPlan(actId) {
+  const act = getAllActivities().find(a => a.id === actId);
+  if (!act) return;
+  const matchInfo = scoreActivityMatch(act);
+  currentPlan[act.slot] = { ...act, _matchInfo: matchInfo };
+  renderSessionPlanSlots();
+  switchTab('builder');
+  showToast(`Loaded "${act.title}" into ${act.slot} slot!`);
+}
+
 function openActivityFromCard(actId) {
   const act = getAllActivities().find(a => a.id === actId);
   if (!act) return;
@@ -958,6 +968,7 @@ function openActivityFromCard(actId) {
   renderLibrary();
   switchTab('library');
 }
+
 
 function renderSessionPlanSlots() {
   const slotMeta = [
