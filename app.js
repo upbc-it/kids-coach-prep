@@ -17,7 +17,8 @@ let selectedLibraryTheme = 'All';
 // Current Session Plan Slots
 let currentPlan = {
   Connect: null,
-  Core: null,
+  Core1: null,
+  Core2: null,
   'Wrap-Up': null
 };
 
@@ -878,8 +879,9 @@ function scoreActivityMatch(act) {
 }
 
 function getPoolForSlot(slotName) {
+  const targetSlot = (slotName === 'Core1' || slotName === 'Core2') ? 'Core' : slotName;
   const sourcePool = getFilteredSourceActivities();
-  let candidates = sourcePool.filter(a => a.slot === slotName);
+  let candidates = sourcePool.filter(a => a.slot === targetSlot);
 
   if (selectedGear !== 'any') {
     const gearMatched = candidates.filter(a => a.gear === selectedGear || a.gear === 'No Gear');
@@ -892,7 +894,7 @@ function getPoolForSlot(slotName) {
   );
 
   if (strictMatched.length > 0) candidates = strictMatched;
-  if (candidates.length === 0) candidates = sourcePool.filter(a => a.slot === slotName);
+  if (candidates.length === 0) candidates = sourcePool.filter(a => a.slot === targetSlot);
 
   return candidates.map(act => {
     const matchInfo = scoreActivityMatch(act);
@@ -901,8 +903,14 @@ function getPoolForSlot(slotName) {
 }
 
 function syncPlanToCheckInField() {
-  const chosen = ['Connect', 'Core', 'Wrap-Up']
-    .map(slot => currentPlan[slot] ? `${slot}: ${currentPlan[slot].title}` : null)
+  const labels = {
+    Connect: '1. Welcome & Connect',
+    Core1: '2. First Activity',
+    Core2: '3. Second Activity',
+    'Wrap-Up': '4. Positive Finish'
+  };
+  const chosen = ['Connect', 'Core1', 'Core2', 'Wrap-Up']
+    .map(slot => currentPlan[slot] ? `${labels[slot]}: ${currentPlan[slot].title}` : null)
     .filter(Boolean);
   const actEl = document.getElementById('ci-activities');
   if (actEl) {
@@ -912,12 +920,19 @@ function syncPlanToCheckInField() {
 }
 
 function generateFullSessionPlan() {
-  ['Connect', 'Core', 'Wrap-Up'].forEach(slot => {
-    const pool = getPoolForSlot(slot);
-    if (pool.length > 0) {
-      currentPlan[slot] = pool[0];
-    }
-  });
+  const connectPool = getPoolForSlot('Connect');
+  if (connectPool.length > 0) currentPlan.Connect = connectPool[0];
+
+  const corePool = getPoolForSlot('Core1');
+  if (corePool.length > 0) {
+    currentPlan.Core1 = corePool[0];
+    const secondCore = corePool.find(a => a.id !== currentPlan.Core1.id);
+    currentPlan.Core2 = secondCore || corePool[0];
+  }
+
+  const wrapPool = getPoolForSlot('Wrap-Up');
+  if (wrapPool.length > 0) currentPlan['Wrap-Up'] = wrapPool[0];
+
   renderSessionPlanSlots();
 }
 
@@ -934,28 +949,38 @@ function shuffleSingleSlot(slotName) {
 }
 
 function shuffleAllSlots() {
-  ['Connect', 'Core', 'Wrap-Up'].forEach(slot => {
+  ['Connect', 'Core1', 'Core2', 'Wrap-Up'].forEach(slot => {
     const pool = getPoolForSlot(slot);
     if (pool.length > 0) {
       const currentId = currentPlan[slot]?.id;
-      const alternatives = pool.filter(a => a.id !== currentId);
+      const otherCoreId = slot === 'Core2' ? currentPlan.Core1?.id : (slot === 'Core1' ? currentPlan.Core2?.id : null);
+      const alternatives = pool.filter(a => a.id !== currentId && a.id !== otherCoreId);
       currentPlan[slot] = alternatives.length > 0
         ? alternatives[Math.floor(Math.random() * alternatives.length)]
         : pool[0];
     }
   });
   renderSessionPlanSlots();
-  showToast("Session plan shuffled!");
+  showToast("4-part session plan shuffled!");
 }
 
 function useActivityInPlan(actId) {
   const act = getAllActivities().find(a => a.id === actId);
   if (!act) return;
   const matchInfo = scoreActivityMatch(act);
-  currentPlan[act.slot] = { ...act, _matchInfo: matchInfo };
+  let targetSlot = act.slot;
+  let slotDisplay = act.slot;
+
+  if (act.slot === 'Core') {
+    // Load into Core1 unless Core1 already holds a different manually chosen item, or alternate
+    targetSlot = (currentPlan.Core1 && currentPlan.Core1.id !== act.id) ? 'Core2' : 'Core1';
+    slotDisplay = targetSlot === 'Core1' ? '2. First Activity' : '3. Second Activity';
+  }
+
+  currentPlan[targetSlot] = { ...act, _matchInfo: matchInfo };
   renderSessionPlanSlots();
   switchTab('builder');
-  showToast(`Loaded "${act.title}" into ${act.slot} slot!`);
+  showToast(`Loaded "${act.title}" into ${slotDisplay}!`);
 }
 
 function openActivityFromCard(actId) {
@@ -971,11 +996,12 @@ function openActivityFromCard(actId) {
 
 
 function renderSessionPlanSlots() {
-  const slotMeta = [
-    { slot: 'Connect', label: '1. Welcome & Connect', time: '5–10 min', accent: 'border-t-4 border-t-sky-500' },
-    { slot: 'Core', label: '2. Child-Chosen Core Activity', time: '15–30 min', accent: 'border-t-4 border-t-coach-teal' },
-    { slot: 'Wrap-Up', label: '3. Calm Reset & Positive Finish', time: '2–10 min', accent: 'border-t-4 border-t-coach-navy' }
-  ];
+const slotMeta = [
+  { slot: 'Connect', label: '1. Welcome & Informal Check-In', time: '5–10 min', accent: 'border-t-4 border-t-sky-500' },
+  { slot: 'Core1', label: '2. Child-Chosen Game or Activity', time: '20 min', accent: 'border-t-4 border-t-coach-teal' },
+  { slot: 'Core2', label: '3. Second Activity or Conversation', time: '15–20 min', accent: 'border-t-4 border-t-indigo-500' },
+  { slot: 'Wrap-Up', label: '4. Free Choice, Pack-Up & Positive Finish', time: '5–10 min', accent: 'border-t-4 border-t-coach-navy' }
+];
 
   document.getElementById('session-plan-slots').innerHTML = slotMeta.map(meta => {
     const act = currentPlan[meta.slot];
