@@ -1065,9 +1065,6 @@ function renderSessionPlanSlots() {
           <div class="text-[11px] text-slate-600">
             <strong class="text-coach-navy">Mentor Tip:</strong> ${escapeHtml(act.mentorTip)}
           </div>
-          <div class="text-[10px] text-slate-400 italic">
-            Child Choice: The child may choose, change, simplify, pass or stop.
-          </div>
         </div>
       </div>
     `;
@@ -1157,10 +1154,6 @@ function renderLibrary() {
               <div class="pt-1 border-t border-[#D4EAF9] text-slate-600"><strong>Mentor Tip:</strong> ${escapeHtml(act.mentorTip)}</div>
             </div>
           </details>
-        </div>
-
-        <div class="text-[10px] text-slate-400 italic">
-          The child may choose, change, simplify, pass or stop.
         </div>
       </div>
     `;
