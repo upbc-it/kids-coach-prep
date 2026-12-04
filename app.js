@@ -948,14 +948,15 @@ function shuffleAllSlots() {
   showToast("Session plan shuffled!");
 }
 
-function useActivityInPlan(actId) {
+function openActivityFromCard(actId) {
   const act = getAllActivities().find(a => a.id === actId);
   if (!act) return;
-  const matchInfo = scoreActivityMatch(act);
-  currentPlan[act.slot] = { ...act, _matchInfo: matchInfo };
-  renderSessionPlanSlots();
-  switchTab('builder');
-  showToast(`Loaded "${act.title}" into ${act.slot} slot!`);
+  selectedLibraryTheme = 'All';
+  renderLibraryThemes();
+  const searchInput = document.getElementById('library-search-input');
+  if (searchInput) searchInput.value = act.title;
+  renderLibrary();
+  switchTab('library');
 }
 
 function renderSessionPlanSlots() {
