@@ -474,9 +474,13 @@
           <p class="text-[11px] text-slate-500">Both mentor and child may answer • Anyone may pass</p>
         </div>
 
-        <!-- Grid of Filtered Prompts -->
-        <div id="discover-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-      </div>
+<!-- Collapsible Grid of Filtered Prompts -->
+        <details class="group">
+          <summary class="cursor-pointer text-xs font-bold text-coach-navy hover:text-coach-teal flex items-center gap-1.5 py-1">
+            <i class="fa-solid fa-table-cells"></i> View All <span id="discover-filtered-count">26</span> Discover Me Prompt Cards
+          </summary>
+          <div id="discover-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3"></div>
+        </details>
 
       <!-- DECK 3: FUNNY & RANDOM CARDS (Silly questions in 4 Categories) -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
