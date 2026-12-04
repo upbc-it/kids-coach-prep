@@ -1110,7 +1110,7 @@ const CORE_TOOLKIT_ACTIVITIES = [
     },
     mentorTip: "Let the child decide what works for them. Don't assume that quiet activities are always better than movement. Encourage safe, practical choices.",
     source: "toolkit"
-  }
+  },
   {
     id: "tk_49",
     title: "Funny & Random",
