@@ -568,10 +568,10 @@ function updatePoolStatusUI(state) {
   const modalHeadline = document.getElementById('modal-sync-headline');
 
   if (state === 'connected') {
-    statusText.innerText = `Live Sheet Synced (${localCount} local activities)`;
-    if (modalHeadline) modalHeadline.innerText = `Live Sheet Synced (${localCount} local activities + Toolkit Activities)`;
+    statusText.innerText = `Resources Synced (${localCount} local activities)`;
+    if (modalHeadline) modalHeadline.innerText = `Resources Synced (${localCount} local activities + Toolkit Activities)`;
   } else if (state === 'syncing') {
-    statusText.innerText = `Syncing Sheet...`;
+    statusText.innerText = `Syncing Resources...`;
   } else {
     statusText.innerText = `Offline / Core Pool`;
     if (modalHeadline) modalHeadline.innerText = `Offline / Core Pool (${CORE_TOOLKIT_ACTIVITIES.length} Toolkit Activities)`;
