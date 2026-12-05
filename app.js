@@ -76,9 +76,8 @@ renderFunnyCategories();
 renderFunnyGrid();
   renderCheckInControls();
   syncProfileToCheckInInputs();
-  updateMsFormHref();
-
-  document.getElementById('ms-form-url-input').value = (localStorage.getItem('kc_ms_form_url') || '').trim();
+  updateFormHref();
+document.getElementById('checkin-form-url-input').value = getSavedFormBaseUrl();
   document.getElementById('prof-school').value = mentorProfile.school || '';
   document.getElementById('prof-school-phone').value = mentorProfile.schoolPhone || '';
 
@@ -127,7 +126,7 @@ function switchTab(tabId) {
     if (dateEl && !dateEl.value) {
       initDateDefault();
     }
-    updateMsFormHref();
+    updateFormHref();
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -245,7 +244,7 @@ function saveProfileToStorage() {
   updateContactActionLinks();
   updateProfileSummaryHeader();
   syncProfileToCheckInInputs();
-  updateMsFormHref();
+  updateFormHref();
 }
 
 function extractSafeInitials(rawInput) {
@@ -575,7 +574,7 @@ function updatePoolStatusUI(state) {
     statusText.innerText = `Syncing Sheet...`;
   } else {
     statusText.innerText = `Offline / Core Pool`;
-    if (modalHeadline) modalHeadline.innerText = `Offline / Core Toolkit Activities)`;
+    if (modalHeadline) modalHeadline.innerText = `Offline / Core Pool (${CORE_TOOLKIT_ACTIVITIES.length} Toolkit Activities)`;
   }
 }
 
@@ -623,19 +622,22 @@ function resetDefaultSheetUrl() {
 
 function saveAndSyncSheetUrl() {
   const url = document.getElementById('sheet-csv-url-input').value.trim();
-  let formUrl = (document.getElementById('ms-form-url-input')?.value || '').trim();
-if (/docs\.google\.com\/forms|forms\.gle/i.test(formUrl)) {
-  formUrl = formUrl.split('?')[0];
-} else if (formUrl.includes('&')) {
-  formUrl = formUrl.split('&')[0];
-}
+  let formUrl = (document.getElementById('checkin-form-url-input')?.value || '').trim();
+
+  if (/docs\.google\.com\/forms|forms\.gle/i.test(formUrl)) {
+    formUrl = formUrl.split('?')[0];
+  } else if (formUrl.includes('&')) {
+    formUrl = formUrl.split('&')[0];
+  }
 
   if (formUrl) {
-    localStorage.setItem('kc_ms_form_url', formUrl);
+    localStorage.setItem('kc_checkin_form_url', formUrl);
+    localStorage.removeItem('kc_ms_form_url');
   } else {
+    localStorage.removeItem('kc_checkin_form_url');
     localStorage.removeItem('kc_ms_form_url');
   }
-  updateMsFormHref();
+  updateFormHref();
 
   if (url) {
     localStorage.setItem('kc_sheet_csv_url', url);
@@ -714,26 +716,26 @@ function handleSchoolPackUpload(event) {
     
 
  // Extract clean Form base URL (keeps ?id=... for MS Forms, strips ?usp=... for Google Forms)
-    let newFormUrl = (parsed.msFormBaseUrl || '').trim();
-    if (/docs\.google\.com\/forms|forms\.gle/i.test(newFormUrl)) {
-      newFormUrl = newFormUrl.split('?')[0];
-    } else if (newFormUrl.includes('&')) {
-      newFormUrl = newFormUrl.split('&')[0];
-    }
+let newFormUrl = (parsed.formBaseUrl || parsed.msFormBaseUrl || '').trim();
+if (/docs\.google\.com\/forms|forms\.gle/i.test(newFormUrl)) {
+  newFormUrl = newFormUrl.split('?')[0];
+} else if (newFormUrl.includes('&')) {
+  newFormUrl = newFormUrl.split('&')[0];
+}
 
-    const formInput = document.getElementById('ms-form-url-input');
-    if (formInput) formInput.value = newFormUrl;
+const formInput = document.getElementById('checkin-form-url-input');
+if (formInput) formInput.value = newFormUrl;
 
 if (newFormUrl) {
-      localStorage.setItem('kc_checkin_form_url', newFormUrl);
-      localStorage.setItem('kc_pack_default_form_url', newFormUrl);
-      localStorage.removeItem('kc_ms_form_url');
-    } else {
-      localStorage.removeItem('kc_checkin_form_url');
-      localStorage.removeItem('kc_pack_default_form_url');
-      localStorage.removeItem('kc_ms_form_url');
-    }
-    updateFormHref();
+  localStorage.setItem('kc_checkin_form_url', newFormUrl);
+  localStorage.setItem('kc_pack_default_form_url', newFormUrl);
+  localStorage.removeItem('kc_ms_form_url');
+} else {
+  localStorage.removeItem('kc_checkin_form_url');
+  localStorage.removeItem('kc_pack_default_form_url');
+  localStorage.removeItem('kc_ms_form_url');
+}
+updateFormHref();
 
     // Reset file input so the same file can be re-imported if needed
     event.target.value = '';
@@ -746,7 +748,7 @@ if (newFormUrl) {
 
 function exportSchoolPackTxt() {
   const sheetUrl = (document.getElementById('sheet-csv-url-input')?.value || localStorage.getItem('kc_sheet_csv_url') || '').trim();
-  const formUrl = (document.getElementById('ms-form-url-input')?.value || localStorage.getItem('kc_ms_form_url') || MS_FORM_BASE_URL || '').trim();
+  const formUrl = (document.getElementById('checkin-form-url-input')?.value || getSavedFormBaseUrl()).trim();
   const schoolName = (mentorProfile.school || 'School').trim();
 
   const lines = [
@@ -759,9 +761,9 @@ function exportSchoolPackTxt() {
     `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
     `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
     `sheetCsvUrl: ${sheetUrl}`,
-    `msFormBaseUrl: ${formUrl}`
+    `formBaseUrl: ${formUrl}`
   ].join('\n');
-
+  
   const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -943,7 +945,7 @@ function syncPlanToCheckInField() {
   const actEl = document.getElementById('ci-activities');
   if (actEl) {
     actEl.value = chosen.join(' | ');
-    updateMsFormHref();
+    updateFormHref();
   }
 }
 
@@ -1404,7 +1406,7 @@ function handleCheckInFieldChange(syncToProfile) {
     } catch (e) {}
     updateProfileSummaryHeader();
   }
-  updateMsFormHref();
+  updateFormHref();
 }
 
 function sendPlanToCheckIn() {
@@ -1471,13 +1473,13 @@ function setTriageAlert(id) {
     warn.classList.add('hidden');
   }
   renderCheckInControls();
-  updateMsFormHref();
+  updateFormHref();
 }
 
 function setRating(key, val) {
   checkInState[key] = val;
   renderCheckInControls();
-  updateMsFormHref();
+  updateFormHref();
 }
 
 function toggleEmotionalFlag(flag) {
@@ -1485,11 +1487,20 @@ function toggleEmotionalFlag(flag) {
   if (idx > -1) checkInState.emotionalFlags.splice(idx, 1);
   else checkInState.emotionalFlags.push(flag);
   renderCheckInControls();
-  updateMsFormHref();
+  updateFormHref();
 }
 
-function buildPreFilledMsFormUrl() {
-  let storedBase = (localStorage.getItem('kc_ms_form_url') || MS_FORM_BASE_URL || '').trim();
+function getSavedFormBaseUrl() {
+  return (
+    localStorage.getItem('kc_checkin_form_url') ||
+    localStorage.getItem('kc_ms_form_url') ||
+    CHECKIN_FORM_BASE_URL ||
+    ''
+  ).trim();
+}
+
+function buildPreFilledFormUrl() {
+let storedBase = getSavedFormBaseUrl();
   if (!storedBase) return '#';
 
   const isGoogleForm = /docs\.google\.com\/forms|forms\.gle/i.test(storedBase);
@@ -1563,8 +1574,8 @@ function buildPreFilledMsFormUrl() {
   return `${storedBase}${separator}${queryString}`;
 }
 
-function updateMsFormHref() {
-  const fullUrl = buildPreFilledMsFormUrl();
+function updateFormHref() {
+  const fullUrl = buildPreFilledFormUrl();
   const linkEl = document.getElementById('openFormLink');
   if (linkEl) {
     linkEl.href = fullUrl;
@@ -1705,8 +1716,8 @@ function copyCheckInBackup() {
   showToast("Zero-PII session summary copied to clipboard!");
 }
 
-function handleMsFormLinkTap(event) {
-  updateMsFormHref();
+function handleFormLinkTap(event) {
+  updateFormHref();
   copyTextToClipboard(buildPlainTextSummary());
 
   const linkEl = document.getElementById('openFormLink');
