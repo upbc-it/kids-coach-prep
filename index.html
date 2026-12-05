@@ -360,6 +360,10 @@
               <i class="fa-solid fa-layer-group text-coach-teal"></i>
               <span id="lib-source-label">All Resources</span>
             </button>
+            <a id="submit-idea-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden touch-target px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold items-center gap-1.5 transition-colors" title="Submit a new activity idea to your school's Local Mentor Bank">
+  <i class="fa-solid fa-lightbulb text-emerald-600"></i>
+  <span>Submit Idea</span>
+</a>
           </div>
         </div>
 
@@ -537,7 +541,7 @@
     </section>
 
     <!-- ==========================================
-         VIEW 4: WEEKLY CHECK-IN AUTO-FILL (MS FORMS)
+         VIEW 4: WEEKLY CHECK-IN AUTO-FILL (FormS)
          ========================================== -->
     <section id="view-checkin" class="view-section space-y-5 hidden">
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xs space-y-5">
@@ -612,7 +616,7 @@
           </div>
         </div>
 
-        <!-- Text Areas Mapped to MS Form -->
+        <!-- Text Areas Mapped to Form -->
         <div class="space-y-3">
           <div>
             <div class="flex items-center justify-between mb-1">
@@ -665,8 +669,8 @@
               </a>
             </div>
 
-            <!-- Right: Native Anchor Link for Pre-Filled MS Form -->
-            <a id="openFormLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleMsFormLinkTap(event)" class="native-cta-link touch-target w-full sm:w-auto px-6 py-3.5 rounded-xl bg-coach-teal hover:bg-[#2E86CC] active:bg-teal-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all no-underline">
+            <!-- Right: Native Anchor Link for Pre-Filled Form -->
+            <a id="openFormLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleFormLinkTap(event)" class="native-cta-link touch-target w-full sm:w-auto px-6 py-3.5 rounded-xl bg-coach-teal hover:bg-[#2E86CC] active:bg-teal-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all no-underline">
               <i class="fa-solid fa-up-right-from-square"></i>
               <span>Open Pre-Filled Check-In Form</span>
             </a>
@@ -816,7 +820,7 @@
       <div class="bg-coach-teal text-white px-5 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-table"></i>
-          <h3 class="font-extrabold text-sm sm:text-base">Kids COACH Local Resource Bank Sync</h3>
+          <h3 class="font-extrabold text-sm sm:text-base">Resource Bank</h3>
         </div>
         <button type="button" onclick="closeSheetSyncModal()" class="text-[#E6F3FC] hover:text-white p-1">
           <i class="fa-solid fa-xmark text-lg"></i>
@@ -838,12 +842,17 @@
 
         <div class="space-y-1.5">
           <label class="block font-bold text-slate-700">Forms Check-In Base URL</label>
-          <input type="url" id="ms-form-url-input" placeholder="Paste MS or Google Forms URL..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-coach-teal focus:bg-white">
+          <input type="url" id="checkin-form-url-input" placeholder="Paste MS or Google Forms URL..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-coach-teal focus:bg-white">
         </div>
+
+        <div class="space-y-1.5">
+  <label class="block font-bold text-slate-700">Submit Resource Idea Form URL <span class="text-slate-400 font-normal">(Optional)</span></label>
+  <input type="url" id="idea-form-url-input" placeholder="https://docs.google.com/forms/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-coach-teal focus:bg-white">
+</div>
         
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
           <button type="button" onclick="resetDefaultSheetUrl()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
-            Reset Default URL
+            Reset to Default
           </button>
           <div class="flex items-center gap-2">
             <button type="button" onclick="closeSheetSyncModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs">
