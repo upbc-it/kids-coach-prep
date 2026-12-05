@@ -3,8 +3,8 @@
 // Source: 500-KidsMentorActivityToolkit-REF-001-RA + Collection 2 (Ages 7-11)
 // ==========================================
 
-// Official Kids COACH Microsoft Forms Endpoint & Parameter IDs
-const MS_FORM_BASE_URL = "";
+// Official Kids COACH Check-In Form Endpoint (Microsoft Forms or Google Forms)
+const CHECKIN_FORM_BASE_URL = "";
 const MS_FORM_FIELDS = {
   mentorName: "r58065c29ddff48e092e61bc89d37b520",
   participantInitials: "r33c33df6e5b4466ba7b3a363f147f78b",
