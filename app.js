@@ -81,6 +81,10 @@ document.getElementById('checkin-form-url-input').value = getSavedFormBaseUrl();
   document.getElementById('prof-school').value = mentorProfile.school || '';
   document.getElementById('prof-school-phone').value = mentorProfile.schoolPhone || '';
 
+updateIdeaFormLink();
+const ideaInput = document.getElementById('idea-form-url-input');
+if (ideaInput) ideaInput.value = getSavedIdeaFormUrl();
+  
   // Sync Live Google Sheet CSV only if configured via School Setup Pack or Sync modal
   const savedUrl = (localStorage.getItem('kc_sheet_csv_url') || '').trim();
   document.getElementById('sheet-csv-url-input').value = savedUrl;
@@ -605,6 +609,17 @@ function resetDefaultSheetUrl() {
   }
   updateFormHref();
 
+  const packDefaultIdeaUrl = (localStorage.getItem('kc_pack_default_idea_url') || IDEA_FORM_BASE_URL || '').trim();
+const ideaInput = document.getElementById('idea-form-url-input');
+if (ideaInput) ideaInput.value = packDefaultIdeaUrl;
+
+if (packDefaultIdeaUrl) {
+  localStorage.setItem('kc_idea_form_url', packDefaultIdeaUrl);
+} else {
+  localStorage.removeItem('kc_idea_form_url');
+}
+updateIdeaFormLink();
+
   // Restore or clear Google Sheet CSV URL
   if (packDefaultSheetUrl) {
     localStorage.setItem('kc_sheet_csv_url', packDefaultSheetUrl);
@@ -638,6 +653,14 @@ function saveAndSyncSheetUrl() {
     localStorage.removeItem('kc_ms_form_url');
   }
   updateFormHref();
+
+  const ideaUrl = (document.getElementById('idea-form-url-input')?.value || '').trim();
+if (ideaUrl) {
+  localStorage.setItem('kc_idea_form_url', ideaUrl);
+} else {
+  localStorage.removeItem('kc_idea_form_url');
+}
+updateIdeaFormLink();
 
   if (url) {
     localStorage.setItem('kc_sheet_csv_url', url);
@@ -696,6 +719,20 @@ function handleSchoolPackUpload(event) {
 
     saveProfileToStorage();
 
+    // Inside handleSchoolPackUpload(event):
+const newIdeaUrl = (parsed.ideaFormUrl || '').trim();
+const ideaInput = document.getElementById('idea-form-url-input');
+if (ideaInput) ideaInput.value = newIdeaUrl;
+
+if (newIdeaUrl) {
+  localStorage.setItem('kc_idea_form_url', newIdeaUrl);
+  localStorage.setItem('kc_pack_default_idea_url', newIdeaUrl);
+} else {
+  localStorage.removeItem('kc_idea_form_url');
+  localStorage.removeItem('kc_pack_default_idea_url');
+}
+updateIdeaFormLink();
+
     // Update & sync the school's Google Sheet CSV URL (or clear if blank in new pack)
     const newSheetUrl = (parsed.sheetCsvUrl || '').trim();
     document.getElementById('sheet-csv-url-input').value = newSheetUrl;
@@ -750,6 +787,8 @@ function exportSchoolPackTxt() {
   const sheetUrl = (document.getElementById('sheet-csv-url-input')?.value || localStorage.getItem('kc_sheet_csv_url') || '').trim();
   const formUrl = (document.getElementById('checkin-form-url-input')?.value || getSavedFormBaseUrl()).trim();
   const schoolName = (mentorProfile.school || 'School').trim();
+  const ideaUrl = (document.getElementById('idea-form-url-input')?.value || getSavedIdeaFormUrl()).trim();
+
 
   const lines = [
     '# Kids COACH School Setup Pack',
@@ -761,7 +800,8 @@ function exportSchoolPackTxt() {
     `coordinatorEmail: ${(mentorProfile.coordinatorEmail || '').trim()}`,
     `coordinatorPhone: ${(mentorProfile.coordinatorPhone || '').trim()}`,
     `sheetCsvUrl: ${sheetUrl}`,
-    `formBaseUrl: ${formUrl}`
+    `formBaseUrl: ${formUrl}`,
+    `ideaFormUrl: ${ideaUrl}`
   ].join('\n');
   
   const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
@@ -1497,6 +1537,30 @@ function getSavedFormBaseUrl() {
     CHECKIN_FORM_BASE_URL ||
     ''
   ).trim();
+}
+
+function getSavedIdeaFormUrl() {
+  return (
+    localStorage.getItem('kc_idea_form_url') ||
+    IDEA_FORM_BASE_URL ||
+    ''
+  ).trim();
+}
+
+function updateIdeaFormLink() {
+  const url = getSavedIdeaFormUrl();
+  const linkEl = document.getElementById('submit-idea-link');
+  if (!linkEl) return;
+
+  if (url) {
+    linkEl.href = url;
+    linkEl.classList.remove('hidden');
+    linkEl.classList.add('inline-flex');
+  } else {
+    linkEl.href = '#';
+    linkEl.classList.add('hidden');
+    linkEl.classList.remove('inline-flex');
+  }
 }
 
 function buildPreFilledFormUrl() {
