@@ -1212,7 +1212,7 @@ const DISCOVER_ME_CARDS = [
 ];
 
 // ==========================================
-// FUNNY & RANDOM CARD DECK (56 Cards across 4 Categories)
+// FUNNY & RANDOM CARD DECK
 // ==========================================
 const FUNNY_RANDOM_CARDS = [
   // Category 1: Totally Ridiculous (20 cards)
@@ -1220,7 +1220,7 @@ const FUNNY_RANDOM_CARDS = [
   { id: "fr_02", category: "Totally Ridiculous", text: "If you had a clone, what silly competition would you challenge them to?" },
   { id: "fr_03", category: "Totally Ridiculous", text: "If music played whenever you entered a room, what song would be funniest?" },
   { id: "fr_04", category: "Totally Ridiculous", text: "If you had to hide a giraffe for a day, where would you put it?" },
-  { id: "fr_05", category: "Totally Ridiculous", text: "If your bedroom became a spaceship, what three things would you take?" },
+  { id: "fr_05", category: "Totally Ridiculous", text: "If your bedroom became a spaceship, what three things would you take and why?" },
   { id: "fr_06", category: "Totally Ridiculous", text: "If you entered a talent show tomorrow, what ridiculous talent would you perform?" },
   { id: "fr_07", category: "Totally Ridiculous", text: "If you had to wear one costume every day, which would you choose?" },
   { id: "fr_08", category: "Totally Ridiculous", text: "If your shoes could talk, what would they complain about?" },
@@ -1239,16 +1239,16 @@ const FUNNY_RANDOM_CARDS = [
 
   // Category 2: Animal Madness (11 cards)
   { id: "fr_21", category: "Animal Madness", text: "If animals could talk, which animal would be the rudest?" },
-  { id: "fr_22", category: "Animal Madness", text: "Would you rather have a hamster the size of a rhino or a rhino the size of a hamster?" },
-  { id: "fr_23", category: "Animal Madness", text: "Would you rather be chased by one giant duck or 100 tiny horses?" },
-  { id: "fr_24", category: "Animal Madness", text: "Would you rather have a pet T-Rex the size of a dog or a dog the size of a T-Rex?" },
-  { id: "fr_25", category: "Animal Madness", text: "Would you rather race a super-slow cheetah or a super-fast snail?" },
-  { id: "fr_26", category: "Animal Madness", text: "Would you rather have seagulls follow you everywhere asking for chips or pigeons trying to build nests in your hair?" },
-  { id: "fr_27", category: "Animal Madness", text: "Would you rather jump as high as a kangaroo or climb as well as a monkey?" },
-  { id: "fr_28", category: "Animal Madness", text: "Would you rather ride a giant crab to school or be carried by 500 pigeons?" },
-  { id: "fr_29", category: "Animal Madness", text: "Would you rather have one giant friendly spider in your bedroom or 100 tiny spiders hiding in your house?" },
-  { id: "fr_30", category: "Animal Madness", text: "Would you rather understand squirrels who gossip about you or dogs who only shout \"FOOD!\"?" },
-  { id: "fr_31", category: "Animal Madness", text: "Would you rather have a kangaroo tail or tiny penguin wings?" },
+  { id: "fr_22", category: "Animal Madness", text: "If you could combine two animals to create a brand-new pet, what would you make and name it?" },
+  { id: "fr_23", category: "Animal Madness", text: "What do you think dogs are actually barking about when they bark at nothing?" },
+  { id: "fr_24", category: "Animal Madness", text: "If wombats ran your school for a day, what new rules would they make?" },
+  { id: "fr_25", category: "Animal Madness", text: "If you could give any animal a human job, which animal would do the funniest job?" },
+  { id: "fr_26", category: "Animal Madness", text: "What animal would be the worst to have as a roommate and why?" },
+  { id: "fr_27", category: "Animal Madness", text: "If penguins could fly, where do you think they would go on holiday?" },
+  { id: "fr_28", category: "Animal Madness", text: "If you had to teach a goldfish a trick, what trick would you try?" },
+  { id: "fr_29", category: "Animal Madness", text: "Which animal do you think is secretly the smartest and is just pretending not to be?" },
+  { id: "fr_30", category: "Animal Madness", text: "If a duck walked into your classroom right now, what do you think it would want?" },
+  { id: "fr_31", category: "Animal Madness", text: "If you could swap lives with any zoo animal for a weekend, which one would you pick?" },
 
   // Category 3: Weird & Wonderful (17 cards)
   { id: "fr_32", category: "Weird & Wonderful", text: "If you had a third arm, where would you put it and what would you use it for?" },
@@ -1258,18 +1258,18 @@ const FUNNY_RANDOM_CARDS = [
   { id: "fr_36", category: "Weird & Wonderful", text: "If your knees could talk, what would they complain about?" },
   { id: "fr_37", category: "Weird & Wonderful", text: "If your ears and nose swapped places, what would be the funniest problem?" },
   { id: "fr_38", category: "Weird & Wonderful", text: "If you sneezed bubbles, what colour would they be?" },
-  { id: "fr_39", category: "Weird & Wonderful", text: "Would you rather have hands for feet or feet for hands?" },
-  { id: "fr_40", category: "Weird & Wonderful", text: "Would you rather sneeze confetti or hiccup bubbles?" },
-  { id: "fr_41", category: "Weird & Wonderful", text: "Would you rather have spaghetti hair that grows back every night or a nose that honks when you sneeze?" },
-  { id: "fr_42", category: "Weird & Wonderful", text: "Would you rather only be able to whisper or only be able to sing?" },
-  { id: "fr_43", category: "Weird & Wonderful", text: "Would you rather have fingers as long as pencils or toes as long as bananas?" },
-  { id: "fr_44", category: "Weird & Wonderful", text: "Would you rather taste everything you touch or smell everything through your belly button?" },
-  { id: "fr_45", category: "Weird & Wonderful", text: "Would you rather never need sleep or be able to fall asleep instantly whenever you wanted?" },
-  { id: "fr_46", category: "Weird & Wonderful", text: "Would you rather eat a raw onion every morning or drink warm pickle juice before bed?" },
-  { id: "fr_47", category: "Weird & Wonderful", text: "Would you rather always have wet socks or always have a tiny pebble in your shoe?" },
-  { id: "fr_48", category: "Weird & Wonderful", text: "Would you rather sneeze whenever you tell a fib or hiccup whenever someone says your name?" },
+  { id: "fr_39", category: "Weird & Wonderful", text: "If your elbows could bend backwards, what silly thing would you do first?" },
+  { id: "fr_40", category: "Weird & Wonderful", text: "If your eyebrows had minds of their own, what would they do when you're surprised?" },
+  { id: "fr_41", category: "Weird & Wonderful", text: "If you had glow-in-the-dark fingernails, how would you use them?" },
+  { id: "fr_42", category: "Weird & Wonderful", text: "If your hiccups made a musical instrument sound, which instrument would be funniest?" },
+  { id: "fr_43", category: "Weird & Wonderful", text: "If you could stretch your neck like a giraffe, how would you use that power?" },
+  { id: "fr_44", category: "Weird & Wonderful", text: "If your footprints left behind tiny flowers or glitter, which would you pick?" },
+  { id: "fr_45", category: "Weird & Wonderful", text: "If your teeth changed colour depending on your mood, what colour would they be right now?" },
+  { id: "fr_46", category: "Weird & Wonderful", text: "If you could bounce like a rubber ball whenever you jumped, where would you go?" },
+  { id: "fr_47", category: "Weird & Wonderful", text: "If your tongue was as long as a frog's, what would you grab with it?" },
+  { id: "fr_48", category: "Weird & Wonderful", text: "If you could change the colour of your skin like a chameleon, when would you use it?" },
 
-  // Category 4: Would You Rather? (8 cards)
+  // Category 4: Would You Rather? (28 cards)
   { id: "fr_49", category: "Would You Rather?", text: "Would you rather wear a suit of armour to school or wear a superhero costume to the supermarket?" },
   { id: "fr_50", category: "Would You Rather?", text: "Would you rather have a talking backpack that tells jokes or shoes that sing whenever you walk?" },
   { id: "fr_51", category: "Would You Rather?", text: "Would you rather live in a house where every floor is a trampoline or every hallway is a slide?" },
@@ -1277,5 +1277,25 @@ const FUNNY_RANDOM_CARDS = [
   { id: "fr_53", category: "Would You Rather?", text: "Would you rather travel everywhere on a pogo stick or in a giant hamster ball?" },
   { id: "fr_54", category: "Would You Rather?", text: "Would you rather have a clone who copies everything you do or an invisible friend who keeps stealing your snacks?" },
   { id: "fr_55", category: "Would You Rather?", text: "Would you rather have every traffic light turn red when you arrive or every queue you join suddenly stop moving?" },
-  { id: "fr_56", category: "Would You Rather?", text: "Would you rather live in a world where everyone sings instead of talking or everyone dances instead of walking?" }
+  { id: "fr_56", category: "Would You Rather?", text: "Would you rather live in a world where everyone sings instead of talking or everyone dances instead of walking?" },
+  { id: "fr_57", category: "Would You Rather?", text: "Would you rather have a hamster the size of a rhino or a rhino the size of a hamster?" },
+  { id: "fr_58", category: "Would You Rather?", text: "Would you rather be chased by one giant duck or 100 tiny horses?" },
+  { id: "fr_59", category: "Would You Rather?", text: "Would you rather have a pet T-Rex the size of a dog or a dog the size of a T-Rex?" },
+  { id: "fr_60", category: "Would You Rather?", text: "Would you rather race a super-slow cheetah or a super-fast snail?" },
+  { id: "fr_61", category: "Would You Rather?", text: "Would you rather have seagulls follow you everywhere asking for chips or pigeons trying to build nests in your hair?" },
+  { id: "fr_62", category: "Would You Rather?", text: "Would you rather jump as high as a kangaroo or climb as well as a monkey?" },
+  { id: "fr_63", category: "Would You Rather?", text: "Would you rather ride a giant crab to school or be carried by 500 pigeons?" },
+  { id: "fr_64", category: "Would You Rather?", text: "Would you rather have one giant friendly spider in your bedroom or 100 tiny spiders hiding in your house?" },
+  { id: "fr_65", category: "Would You Rather?", text: "Would you rather understand squirrels who gossip about you or dogs who only shout \"FOOD!\"?" },
+  { id: "fr_66", category: "Would You Rather?", text: "Would you rather have a kangaroo tail or tiny penguin wings?" },
+  { id: "fr_67", category: "Would You Rather?", text: "Would you rather have hands for feet or feet for hands?" },
+  { id: "fr_68", category: "Would You Rather?", text: "Would you rather sneeze confetti or hiccup bubbles?" },
+  { id: "fr_69", category: "Would You Rather?", text: "Would you rather have spaghetti hair that grows back every night or a nose that honks when you sneeze?" },
+  { id: "fr_70", category: "Would You Rather?", text: "Would you rather only be able to whisper or only be able to sing?" },
+  { id: "fr_71", category: "Would You Rather?", text: "Would you rather have fingers as long as pencils or toes as long as bananas?" },
+  { id: "fr_72", category: "Would You Rather?", text: "Would you rather taste everything you touch or smell everything through your belly button?" },
+  { id: "fr_73", category: "Would You Rather?", text: "Would you rather never need sleep or be able to fall asleep instantly whenever you wanted?" },
+  { id: "fr_74", category: "Would You Rather?", text: "Would you rather eat a raw onion every morning or drink warm pickle juice before bed?" },
+  { id: "fr_75", category: "Would You Rather?", text: "Would you rather always have wet socks or always have a tiny pebble in your shoe?" },
+  { id: "fr_76", category: "Would You Rather?", text: "Would you rather sneeze whenever you tell a fib or hiccup whenever someone says your name?" }
 ];
