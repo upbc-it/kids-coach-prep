@@ -588,20 +588,36 @@ function closeSheetSyncModal() {
 }
 
 function resetDefaultSheetUrl() {
-  const packDefaultUrl = (localStorage.getItem('kc_pack_default_sheet_url') || DEFAULT_SHEET_CSV_URL || '').trim();
-  document.getElementById('sheet-csv-url-input').value = packDefaultUrl;
+  const packDefaultSheetUrl = (localStorage.getItem('kc_pack_default_sheet_url') || DEFAULT_SHEET_CSV_URL || '').trim();
+  const packDefaultFormUrl = (localStorage.getItem('kc_pack_default_form_url') || CHECKIN_FORM_BASE_URL || '').trim();
 
-  if (packDefaultUrl) {
-    localStorage.setItem('kc_sheet_csv_url', packDefaultUrl);
-    fetchGoogleSheetActivities(packDefaultUrl);
-    showToast("Restored school pack default sheet URL.");
+  const sheetInput = document.getElementById('sheet-csv-url-input');
+  if (sheetInput) sheetInput.value = packDefaultSheetUrl;
+
+  const formInput = document.getElementById('checkin-form-url-input');
+  if (formInput) formInput.value = packDefaultFormUrl;
+
+  // Restore or clear Form Base URL
+  localStorage.removeItem('kc_ms_form_url');
+  if (packDefaultFormUrl) {
+    localStorage.setItem('kc_checkin_form_url', packDefaultFormUrl);
+  } else {
+    localStorage.removeItem('kc_checkin_form_url');
+  }
+  updateFormHref();
+
+  // Restore or clear Google Sheet CSV URL
+  if (packDefaultSheetUrl) {
+    localStorage.setItem('kc_sheet_csv_url', packDefaultSheetUrl);
+    fetchGoogleSheetActivities(packDefaultSheetUrl);
+    showToast("Restored school pack default URLs.");
   } else {
     localStorage.removeItem('kc_sheet_csv_url');
     sheetActivities = [];
     updatePoolStatusUI('offline');
     generateFullSessionPlan();
     renderLibrary();
-    showToast("No school pack URL saved — cleared to Core Pool (24 activities).");
+    showToast("No school pack URLs saved — cleared to defaults.");
   }
 }
 
@@ -695,6 +711,8 @@ function handleSchoolPackUpload(event) {
       renderLibrary();
     }
 
+    
+
  // Extract clean Form base URL (keeps ?id=... for MS Forms, strips ?usp=... for Google Forms)
     let newFormUrl = (parsed.msFormBaseUrl || '').trim();
     if (/docs\.google\.com\/forms|forms\.gle/i.test(newFormUrl)) {
@@ -706,12 +724,16 @@ function handleSchoolPackUpload(event) {
     const formInput = document.getElementById('ms-form-url-input');
     if (formInput) formInput.value = newFormUrl;
 
-    if (newFormUrl) {
-      localStorage.setItem('kc_ms_form_url', newFormUrl);
+if (newFormUrl) {
+      localStorage.setItem('kc_checkin_form_url', newFormUrl);
+      localStorage.setItem('kc_pack_default_form_url', newFormUrl);
+      localStorage.removeItem('kc_ms_form_url');
     } else {
+      localStorage.removeItem('kc_checkin_form_url');
+      localStorage.removeItem('kc_pack_default_form_url');
       localStorage.removeItem('kc_ms_form_url');
     }
-    updateMsFormHref();
+    updateFormHref();
 
     // Reset file input so the same file can be re-imported if needed
     event.target.value = '';
